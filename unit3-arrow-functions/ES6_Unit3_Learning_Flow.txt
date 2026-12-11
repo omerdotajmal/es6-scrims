@@ -1,0 +1,214 @@
+===========================================================================
+  ES6 UNIT 3: ARROW FUNCTIONS - LEARNING FLOW
+===========================================================================
+
+This guide tells you IN WHICH ORDER to use the pages and WHAT TO DO on
+each one. Go from top to bottom. Each page builds on the one before it.
+
+
+---------------------------------------------------------------------------
+1. SET UP
+---------------------------------------------------------------------------
+
+  1. Unzip ES6_Unit3_Arrow_Functions.zip. You will get a folder named
+     es6_unit3_arrow_functions.
+
+  2. Open index.html in Chrome (double-click it, or use Live Server).
+
+  3. Put on your headphones. The replays have a spoken explanation.
+
+  4. That is all. Every page has its own editors and its own console.
+     You type and run the code inside the page.
+
+Your code is saved in this browser, so you can close a page and come
+back later. If you use another computer, your saved code is not there.
+
+
+---------------------------------------------------------------------------
+2. THE BUTTONS
+---------------------------------------------------------------------------
+
+  Play / Pause     start or stop a code replay.
+  Continue         go on after the replay stops to let you think.
+  Restart          watch the replay from the start.
+  1 2 3 ...        jump to one step of the replay.
+  Speed            make the replay faster or slower.
+  Voice on / off   turn the spoken explanation on or off. With the
+                   voice off, read the note above the editor.
+  Run              run the code in the editor (or press Ctrl + Enter).
+  Check my answer  run the code and test it. Green lines passed.
+                   Red lines tell you what is still wrong.
+  Reset            bring back the starting code.
+
+Errors show in red in the console, with their name and line number,
+for example:  Uncaught ReferenceError: x is not defined   (line 4)
+
+
+---------------------------------------------------------------------------
+3. YOUR ROUTINE FOR EVERY PAGE
+---------------------------------------------------------------------------
+
+  1. READ     Read the lead text at the top of the page.
+
+  2. WATCH    Press Play on the replay. When it stops by itself, say
+              your answer to the question BEFORE you press Continue.
+
+  3. TRY      When the replay ends, do the yellow "Try this" task in
+              the same editor. Press Run code.
+
+  4. PREDICT  For each Predict box, pick ONE answer. Do not guess at
+              random: read the code line by line first. Then read the
+              "Why?" line, even if you were right.
+
+  5. SOLVE    Do the Fix and Write boxes. Press Run to test your
+              ideas, and "Check my answer" when you are done.
+
+  6. CHECK    Go back to index.html. It shows how many tasks you did
+              on each page.
+
+
+---------------------------------------------------------------------------
+4. THE PAGES
+---------------------------------------------------------------------------
+
+You need Units 1 and 2 for this unit: the tasks use let, const and
+template literals.
+
+
+PAGE 1: FROM function TO ARROW FUNCTION
+---------------------------------------
+
+Goal:  A function is a value, so it can be stored in a const. An
+       arrow function is the short way to write it:
+       const square = n => n * n;
+       One parameter: brackets may go. None or two+: brackets
+       needed. One value after => is given back by itself
+       (implicit return).
+
+Watch 1  function square, step by step, becomes an arrow.
+
+Predict 1.1  A short arrow.
+Predict 1.2  Braces without return.
+
+Self-check:
+  Q1. When can the round brackets around the parameters go?
+
+
+PAGE 2: SHORT BODY, LONG BODY, AND RETURNING AN OBJECT
+------------------------------------------------------
+
+Goal:  Short form: => value (no braces, no return). Long form:
+       => { ... return x; }  (return is needed). To give back an
+       object in the short form, put it in round brackets:
+       => ({ a: 1 })
+
+Watch 2  A long arrow without return, and an object in brackets.
+
+Predict 2.1  Giving back an object?
+Predict 2.2  Short and long.
+Fix 2.3      Two broken arrows.
+Write 2.4    Write three arrows.
+
+Self-check:
+  Q2. Why does  () => { city: "Multan" }  give undefined?
+
+
+PAGE 3: ARROW FUNCTIONS AS CALLBACKS
+------------------------------------
+
+Goal:  A callback is a function you give to another function, so
+       it can call it later (setTimeout, your own functions).
+       Arrows are short, so they are perfect callbacks. Give a
+       FUNCTION, not the result of calling one.
+
+Watch 3  setTimeout with an arrow, calculate(a, b, operation), and
+         the "too early" mistake.
+
+Predict 3.1  Your own repeat.
+Predict 3.2  Which comes first?
+Fix 3.3      The class starts too early.
+Write 3.4    A price with a rule.
+
+Self-check:
+  Q3. What is the difference between
+      setTimeout(console.log("Hi"), 500)  and
+      setTimeout(() => console.log("Hi"), 500) ?
+
+
+PAGE 4: ARROW FUNCTIONS AND this
+--------------------------------
+
+Goal:  In a method, this is the object. An arrow function has no
+       this of its own: it uses the this around it. So: methods
+       are normal functions (short form  show() { }), and
+       callbacks inside methods are arrows.
+
+Watch 4  An arrow as a method (undefined), and a timer callback
+         inside a method (normal function loses this, arrow
+         keeps it).
+
+Predict 4.1  An arrow as a method.
+Predict 4.2  An arrow callback in a method.
+Fix 4.3      The wallet forgets its owner.
+Write 4.4    The class bell.
+
+Self-check:
+  Q4. Should an object method be an arrow function? Why?
+
+
+PAGE 5: BIG CHALLENGE - UPDATE AN OLD TEA STALL ORDER
+-----------------------------------------------------
+
+Goal:  Use Units 1, 2 and 3 together: no var, no + joining,
+       arrows for small helpers and callbacks, short methods for
+       object methods.
+
+  - Read the summary table first.
+  - Do the warm-up Predict box.
+  - Do TODO1 to TODO5 in the challenge editor. Run often. The output
+    must stay exactly the same as the old program.
+  - All 8 checks must be green.
+
+---------------------------------------------------------------------------
+5. COMMON PROBLEMS
+---------------------------------------------------------------------------
+
+  Problem:  Nothing happens when I press Run.
+  Fix:      Look at the console under the editor. A red line means an
+            error. Read its name and its line number.
+
+  Problem:  The page froze.
+  Fix:      You may have a loop that never ends, like
+            for (let i = 0; i < 5; i--). Close the tab, open the page
+            again, and fix the loop.
+
+  Problem:  The replay put my code away.
+  Fix:      Your edits are only kept when the replay has ENDED. If you
+            press Continue in the middle, the replay needs its own
+            code back.
+
+  Problem:  "Check my answer" says the output is wrong, but it looks
+            right.
+  Fix:      Compare spaces, capital letters and full stops with the
+            black "must show" box.
+
+  Problem:  I want to start a task again.
+  Fix:      Press Reset under the editor.
+
+
+---------------------------------------------------------------------------
+6. ANSWERS  (try first, then check!)
+---------------------------------------------------------------------------
+
+  Q1.  Only when there is exactly ONE parameter.
+
+  Q2.  The braces after => are read as a function body, not as an
+       object, and nothing is returned. Write
+       () => ({ city: "Multan" }).
+
+  Q3.  The first one runs console.log at once and gives setTimeout
+       its result (undefined). The second one gives setTimeout a
+       function, which it calls after 500 ms.
+
+  Q4.  No. An arrow has no this of its own, so this would not be
+       the object. Use the short method form, like  show() { }.

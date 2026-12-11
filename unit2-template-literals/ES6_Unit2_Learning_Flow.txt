@@ -1,0 +1,206 @@
+===========================================================================
+  ES6 UNIT 2: TEMPLATE LITERALS - LEARNING FLOW
+===========================================================================
+
+This guide tells you IN WHICH ORDER to use the pages and WHAT TO DO on
+each one. Go from top to bottom. Each page builds on the one before it.
+
+
+---------------------------------------------------------------------------
+1. SET UP
+---------------------------------------------------------------------------
+
+  1. Unzip ES6_Unit2_Template_Literals.zip. You will get a folder named
+     es6_unit2_template_literals.
+
+  2. Open index.html in Chrome (double-click it, or use Live Server).
+
+  3. Put on your headphones. The replays have a spoken explanation.
+
+  4. That is all. Every page has its own editors and its own console.
+     You type and run the code inside the page.
+
+Your code is saved in this browser, so you can close a page and come
+back later. If you use another computer, your saved code is not there.
+
+
+---------------------------------------------------------------------------
+2. THE BUTTONS
+---------------------------------------------------------------------------
+
+  Play / Pause     start or stop a code replay.
+  Continue         go on after the replay stops to let you think.
+  Restart          watch the replay from the start.
+  1 2 3 ...        jump to one step of the replay.
+  Speed            make the replay faster or slower.
+  Voice on / off   turn the spoken explanation on or off. With the
+                   voice off, read the note above the editor.
+  Run              run the code in the editor (or press Ctrl + Enter).
+  Check my answer  run the code and test it. Green lines passed.
+                   Red lines tell you what is still wrong.
+  Reset            bring back the starting code.
+
+Errors show in red in the console, with their name and line number,
+for example:  Uncaught ReferenceError: x is not defined   (line 4)
+
+
+---------------------------------------------------------------------------
+3. YOUR ROUTINE FOR EVERY PAGE
+---------------------------------------------------------------------------
+
+  1. READ     Read the lead text at the top of the page.
+
+  2. WATCH    Press Play on the replay. When it stops by itself, say
+              your answer to the question BEFORE you press Continue.
+
+  3. TRY      When the replay ends, do the yellow "Try this" task in
+              the same editor. Press Run code.
+
+  4. PREDICT  For each Predict box, pick ONE answer. Do not guess at
+              random: read the code line by line first. Then read the
+              "Why?" line, even if you were right.
+
+  5. SOLVE    Do the Fix and Write boxes. Press Run to test your
+              ideas, and "Check my answer" when you are done.
+
+  6. CHECK    Go back to index.html. It shows how many tasks you did
+              on each page.
+
+
+---------------------------------------------------------------------------
+4. THE PAGES
+---------------------------------------------------------------------------
+
+You need Unit 1 for this unit: every task uses let and const.
+
+
+PAGE 1: THE OLD WAY - JOINING STRINGS WITH +
+--------------------------------------------
+
+Goal:  Before ES6 we joined strings with + (concatenation). It has
+       three traps: + adds no spaces, "text" + 50 + 50 joins the
+       numbers instead of adding them, and quotes inside a string
+       need a backslash.
+
+Watch 1  The three traps of +.
+
+Predict 1.1  A string and two numbers.
+Predict 1.2  Numbers first.
+
+Self-check:
+  Q1. Why does "Total: " + 50 + 50 give "Total: 5050"?
+
+
+PAGE 2: TEMPLATE LITERALS - BACKTICKS AND ${ }
+----------------------------------------------
+
+Goal:  A template literal is written between backticks `...`.
+       ${ } puts a value into the text. It works ONLY between
+       backticks, not between " or ' quotes.
+
+Watch 2  The page 1 sentence, written with a template literal.
+
+Predict 2.1  Maths inside ${ }.
+Predict 2.2  Single quotes.
+Fix 2.3      The welcome shows ${ }.
+Write 2.4    A price line.
+
+Self-check:
+  Q2. Where is the backtick key on your keyboard?
+  Q3. Your output shows ${name}. What is the most likely bug?
+
+
+PAGE 3: WHAT CAN GO INSIDE ${ }?
+--------------------------------
+
+Goal:  Any expression (code that gives a value) can go inside
+       ${ }: a variable, maths, a method call, a property, or a
+       ternary  condition ? A : B. An if or a for loop cannot.
+
+Watch 3  Variables, a ternary, toUpperCase(), toFixed(2), an array
+         and join(", ").
+
+Predict 3.1  An object inside ${ }.
+Predict 3.2  A choice inside ${ }.
+Fix 3.3      The bill is wrong.
+Write 3.4    Pass or fail (a let loop from Unit 1).
+
+Self-check:
+  Q4. What is the easy test for "can this go inside ${ }"?
+
+
+PAGE 4: STRINGS ON MANY LINES
+-----------------------------
+
+Goal:  A normal string must stay on one line (or use \n). A
+       template literal can go over many lines: every Enter is a
+       new line. Spaces at the start of a line are kept too.
+       Useful for building HTML.
+
+Watch 4  \n, a broken string, a multi-line template literal, the
+         indent trap, and an HTML card.
+
+Predict 4.1  How many lines?
+Predict 4.2  \n inside backticks.
+Fix 4.3      The address will not print.
+Write 4.4    A student card.
+
+Self-check:
+  Q5. Why did "Class: BSCS" have two spaces in front of it?
+
+
+PAGE 5: BIG CHALLENGE - UPDATE AN OLD RESULT CARD
+-------------------------------------------------
+
+Goal:  Use Units 1 and 2 together: no var, and no + joining of
+       strings.
+
+  - Read the summary table first.
+  - Do the warm-up Predict box.
+  - Do TODO1 to TODO5 in the challenge editor. Run often. The output
+    must stay exactly the same as the old program.
+  - All 7 checks must be green.
+
+---------------------------------------------------------------------------
+5. COMMON PROBLEMS
+---------------------------------------------------------------------------
+
+  Problem:  Nothing happens when I press Run.
+  Fix:      Look at the console under the editor. A red line means an
+            error. Read its name and its line number.
+
+  Problem:  The page froze.
+  Fix:      You may have a loop that never ends, like
+            for (let i = 0; i < 5; i--). Close the tab, open the page
+            again, and fix the loop.
+
+  Problem:  The replay put my code away.
+  Fix:      Your edits are only kept when the replay has ENDED. If you
+            press Continue in the middle, the replay needs its own
+            code back.
+
+  Problem:  "Check my answer" says the output is wrong, but it looks
+            right.
+  Fix:      Compare spaces, capital letters and full stops with the
+            black "must show" box.
+
+  Problem:  I want to start a task again.
+  Fix:      Press Reset under the editor.
+
+
+---------------------------------------------------------------------------
+6. ANSWERS  (try first, then check!)
+---------------------------------------------------------------------------
+
+  Q1.  + works from left to right. "Total: " + 50 is already the
+       string "Total: 50", so the next + joins 50 to it.
+
+  Q2.  Top left, under Esc, next to the 1 key. It is not the
+       single quote.
+
+  Q3.  The string uses " or ' quotes instead of backticks.
+
+  Q4.  If it can go after  const x =  it can go inside ${ }.
+
+  Q5.  A template literal keeps every character between the
+       backticks, also the spaces we typed to indent the code.

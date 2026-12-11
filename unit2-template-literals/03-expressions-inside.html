@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Anything inside ${ } - ES6 Unit 2: Template Literals</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scrim.css">
+</head>
+<body data-unit="es6-u2">
+
+  <p><a class="nav-link" href="index.html">&larr; Back to all pages</a></p>
+
+  <h1 class="page-title">3. What can go inside ${ }?</h1>
+  <p class="lead">
+    Inside <code>${ }</code> you can put any <strong>expression</strong>. An expression is any piece of code that gives a value: a variable, some maths, a function call, a property like <code>student.name</code>, or a choice with <code>? :</code>. JavaScript works out the value and turns it into text.
+  </p>
+
+<div class="demo">
+  <h2 class="demo-title"><span class="badge badge-watch">Watch</span>Expressions inside ${ }</h2>
+  <div class="replay" data-id="r3"><script type="application/json">{
+ "start": "",
+ "steps": [
+  {
+   "caption": "The simplest expression is a variable.",
+   "type": "const marks = 72;\nconsole.log(`Marks: ${marks}`);\n",
+   "run": true,
+   "say": "Inside the dollar curly braces, we can put any expression. An expression is any piece of code that gives a value. The simplest one is a variable. Here, marks is seventy two.",
+   "audio": "audio/r3-01.mp3"
+  },
+  {
+   "caption": "The <strong>ternary operator<\/strong> <code>condition ? A : B<\/code> gives A when the condition is true, otherwise B. It is a small if/else that GIVES a value, so it fits in <code>${ }<\/code>.",
+   "type": "console.log(`Result: ${marks >= 50 ? \"Pass\" : \"Fail\"}`);\n",
+   "run": true,
+   "say": "Now something smarter. This is the ternary operator. We write a condition, then a question mark, then the value for true, then a colon, then the value for false. Marks is seventy two, which is fifty or more, so it gives Pass. It is like a tiny if else, but it gives back a value, so it can live inside the braces.",
+   "audio": "audio/r3-02.mp3"
+  },
+  {
+   "caption": "Method calls work too. <code>toUpperCase()<\/code> makes capital letters, and <code>toFixed(2)<\/code> shows a number with 2 decimals.",
+   "type": "\nconst name = \"ayesha\";\nconst fee = 45500 / 4;\nconsole.log(`${name.toUpperCase()} pays Rs ${fee.toFixed(2)} each month`);\n",
+   "run": true,
+   "say": "We can also call methods. To upper case turns the name into capital letters. And to fixed two shows the fee with exactly two decimal places, which is perfect for money. All of this happens inside the sentence.",
+   "audio": "audio/r3-03.mp3"
+  },
+  {
+   "caption": "Now an ARRAY inside <code>${ }<\/code>. Predict: what will this print?",
+   "type": "\nconst friends = [\"Ali\", \"Sara\", \"Omar\"];\nconsole.log(`Friends: ${friends}`);\n",
+   "pause": true,
+   "say": "Now we put a whole array inside the braces. How will JavaScript turn an array into text? Make your guess, then press Continue.",
+   "audio": "audio/r3-04.mp3"
+  },
+  {
+   "caption": "Friends: Ali,Sara,Omar. JavaScript turns the array into text with commas, but no spaces.",
+   "run": true,
+   "say": "It prints Ali comma Sara comma Omar, with no spaces. When an array becomes text, JavaScript joins the items with commas only. It works, but it does not look nice.",
+   "audio": "audio/r3-05.mp3"
+  },
+  {
+   "caption": "<code>join(\", \")<\/code> makes our own text from the array, with a comma AND a space.",
+   "replace": [
+    "${friends}",
+    "${friends.join(\", \")}"
+   ],
+   "run": true,
+   "say": "So we call join, and give it a comma and a space. Now we decide exactly how the items are joined, and the output reads nicely.",
+   "audio": "audio/r3-06.mp3"
+  },
+  {
+   "caption": "What can NOT go inside? An <code>if<\/code> statement or a <code>for<\/code> loop, because they do not give a value. A simple test: if it can go after <code>const x =<\/code>, it can go inside <code>${ }<\/code>.",
+   "say": "So what can not go inside the braces? An if statement, or a for loop, because they do not give a value. Here is an easy test. If you can write it after const x equals, then you can put it inside the dollar curly braces.",
+   "audio": "audio/r3-07.mp3"
+  }
+ ]
+}</script></div>
+  <p class="why">Why does this matter? Before ES6 we had to make extra variables or long + chains for every small decision. Now small decisions and small maths fit right into the sentence.</p>
+  <p class="try"><strong>Try this:</strong> pause at the end and print <code>`${friends.length} friends`</code>. Then try <code>`${friends[0]} is first`</code>.</p>
+</div>
+
+<div class="task predict" data-id="p3-1">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>An object inside ${ }</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+const student = { name: "Bilal" };
+
+console.log(`Hello ${student}`);
+console.log(`Hello ${student.name}`);
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;Hello Bilal&quot;, &quot;Hello Bilal&quot;]'><span class="opt-key">A</span>Hello Bilal
+Hello Bilal</button></li>
+    <li><button type="button" class="option" data-out='[&quot;Hello [object Object]&quot;, &quot;Hello Bilal&quot;]'><span class="opt-key">B</span>Hello [object Object]
+Hello Bilal</button></li>
+    <li><button type="button" class="option" data-out='[&quot;Hello { name: \&quot;Bilal\&quot; }&quot;, &quot;Hello Bilal&quot;]'><span class="opt-key">C</span>Hello { name: "Bilal" }
+Hello Bilal</button></li>
+    <li><button type="button" class="option" data-out='[&quot;Hello undefined&quot;, &quot;Hello Bilal&quot;]'><span class="opt-key">D</span>Hello undefined
+Hello Bilal</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> When a whole object is turned into text, JavaScript writes <code>[object Object]</code>. It does not show the properties. Put the PROPERTY you want inside <code>${ }</code>, like <code>student.name</code>.</p>
+</div>
+
+<div class="task predict" data-id="p3-2">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>A choice inside ${ }</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+const age = 17;
+
+console.log(`You ${age &gt;= 18 ? "can" : "cannot"} vote`);
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;You can vote&quot;]'><span class="opt-key">A</span>You can vote</button></li>
+    <li><button type="button" class="option" data-out='[&quot;You cannot vote&quot;]'><span class="opt-key">B</span>You cannot vote</button></li>
+    <li><button type="button" class="option" data-out='[&quot;You false vote&quot;]'><span class="opt-key">C</span>You false vote</button></li>
+    <li><button type="button" class="option" data-out='[&quot;SyntaxError&quot;]'><span class="opt-key">D</span>SyntaxError</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> 17 &gt;= 18 is false, so the ternary gives the part after the colon: "cannot". The ternary gives a word, not true or false.</p>
+</div>
+
+<div class="task task-fix code-task" data-id="f3-3">
+  <h2 class="task-title"><span class="badge badge-fix">Fix the bug</span>The bill is wrong</h2>
+  <p>The bill should show the real total and the right status, but it shows the maths and the ? as text.</p>
+  <ol class="tasks">
+    <li>Run the code and compare it with the output below.</li>
+    <li>Line 1: the WHOLE sum must be inside one <code>${ }</code>. Show it with 2 decimals using <code>toFixed(2)</code>.</li>
+    <li>Line 2: the WHOLE ternary must be inside the <code>${ }</code>.</li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">Bill: 3 pens x Rs 12.5 = Rs 37.50
+Status: Normal order</div>
+  <details class="hint"><summary>Need a hint?</summary><p>Brackets help: <code>${(pens * price).toFixed(2)}</code>. Only what is inside <code>${ }</code> is worked out; everything else is printed as it is.</p></details>
+<textarea class="starter" hidden>
+// Bug: the bill shows the maths and the ? as text.
+const pens = 3;
+const price = 12.5;
+
+console.log(`Bill: ${pens} pens x Rs ${price} = Rs ${pens} * ${price}`);
+console.log(`Status: ${pens &gt; 5} ? "Bulk order" : "Normal order"`);
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+<div class="task task-write code-task" data-id="w3-4">
+  <h2 class="task-title"><span class="badge badge-write">Write it yourself</span>Pass or fail</h2>
+  <p>Use a <code>for</code> loop from Unit 1 and a template literal to print one line for each student.</p>
+  <ol class="tasks">
+    <li>Write a <code>for</code> loop with <code>let i</code> that goes over the two arrays.</li>
+    <li>In the loop, print ONE template literal: the number (<code>i + 1</code>), the name, the marks, and Pass or Fail.</li>
+    <li>Pass means marks of 50 or more. Use a ternary inside <code>${ }</code>.</li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">1. Hamza: 45 (Fail)
+2. Iqra: 82 (Pass)
+3. Zain: 67 (Pass)</div>
+  <details class="hint"><summary>Need a hint?</summary><p>The number is <code>${i + 1}</code>, the name is <code>${names[i]}</code>. The last box is <code>${marks[i] &gt;= 50 ? "Pass" : "Fail"}</code>.</p></details>
+<textarea class="starter" hidden>
+// Write your loop below the arrays.
+const names = ["Hamza", "Iqra", "Zain"];
+const marks = [45, 82, 67];
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+  <p>
+    <a class="nav-link" href="02-template-literals.html">&larr; Previous</a> |
+    <a class="nav-link" href="04-multi-line-strings.html">Next: Strings on many lines &rarr;</a>
+  </p>
+
+<script src="js/scrim.js"></script>
+<script>
+  /* Automatic checks for the tasks on this page. */
+  Scrim.tests["f3-3"] = [
+    ["The output is exactly the two lines above",
+      r => r.same(['Bill: 3 pens x Rs 12.5 = Rs 37.50', 'Status: Normal order'])],
+    ["37.5 is not typed in the code",
+      r => !/37\.5/.test(r.code)],
+    ["toFixed(2) is used",
+      r => /toFixed\(\s*2\s*\)/.test(r.code)],
+    ["The ternary is inside ${ }",
+      r => /\$\{[^}]*\?[^}]*:[^}]*\}/.test(r.code)],
+  ];
+  Scrim.tests["w3-4"] = [
+    ["The output is the three lines above",
+      r => r.same(['1. Hamza: 45 (Fail)', '2. Iqra: 82 (Pass)', '3. Zain: 67 (Pass)'])],
+    ["The loop is a for loop with let i",
+      r => r.has(/for\s*\(\s*let\s+i\b/)],
+    ["A ternary is inside ${ }",
+      r => /\$\{[^}]*\?[^}]*:[^}]*\}/.test(r.code)],
+    ["No string is joined with +",
+      r => !r.has(/["'`]\s*\+|\+\s*["'`]/)],
+    ["No var is used",
+      r => !r.has(/\bvar\b/)],
+  ];
+</script>
+</body>
+</html>

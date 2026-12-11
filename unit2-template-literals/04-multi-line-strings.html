@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. Strings on many lines - ES6 Unit 2: Template Literals</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scrim.css">
+</head>
+<body data-unit="es6-u2">
+
+  <p><a class="nav-link" href="index.html">&larr; Back to all pages</a></p>
+
+  <h1 class="page-title">4. Strings on many lines</h1>
+  <p class="lead">
+    A normal string must start and end on the SAME line. To get a new line, we had to write <code>\n</code>. A template literal can simply go on over many lines: every Enter you press becomes a new line in the text. This is very useful for building HTML in JavaScript.
+  </p>
+
+<div class="demo">
+  <h2 class="demo-title"><span class="badge badge-watch">Watch</span>New lines, the old way and the new way</h2>
+  <div class="replay" data-id="r4"><script type="application/json">{
+ "start": "",
+ "steps": [
+  {
+   "caption": "The old way: <code>\\n<\/code> means \"new line here\". It works, but the code is one long line and hard to read.",
+   "type": "const oldWay = \"Line one\\nLine two\\nLine three\";\nconsole.log(oldWay);\n",
+   "run": true,
+   "say": "Sometimes we want text on more than one line. The old way is backslash n, which means: start a new line here. It works. But the code is one long line, and it is hard to see what the output will look like.",
+   "audio": "audio/r4-01.mp3"
+  },
+  {
+   "caption": "Can a normal string just go on to the next line? We try it.",
+   "type": "\nconst broken = \"Line one\nLine two\";\n",
+   "run": true,
+   "say": "So can a normal string just continue on the next line? Let's try it. We start a string with a double quote, press Enter in the middle, and run.",
+   "audio": "audio/r4-02.mp3"
+  },
+  {
+   "caption": "SyntaxError, and nothing printed. A normal string may not cross a line. We remove it and use backticks instead: we just press Enter inside the string.",
+   "del": "\nconst broken = \"Line one\nLine two\";\n",
+   "type": "\nconst newWay = `Line one\nLine two\nLine three`;\nconsole.log(newWay);\n",
+   "run": true,
+   "say": "We get a Syntax Error, and nothing prints at all. A normal string must start and end on the same line. So we remove it, and use backticks instead. Inside a template literal, we simply press Enter, and that Enter becomes a new line in the text. Same output, and the code looks just like the result.",
+   "audio": "audio/r4-03.mp3"
+  },
+  {
+   "caption": "Careful: spaces at the start of a line are part of the text too. Predict: how will the second line look?",
+   "type": "\nif (true) {\n  const card = `Name: Ali\n  Class: BSCS`;\n  console.log(card);\n}\n",
+   "pause": true,
+   "say": "But be careful. Here the template literal is inside an if block, and we indented the second line by two spaces to make the code look neat. How will the second line look in the console? Think about it, then continue.",
+   "audio": "audio/r4-04.mp3"
+  },
+  {
+   "caption": "\"Class: BSCS\" has two spaces in front of it. We indented the code to make it neat, and the template literal kept those spaces.",
+   "run": true,
+   "say": "Class BSCS has two spaces in front of it. A template literal keeps every character between the backticks, and that includes the spaces we used for indenting. So when you write a multi line string, think about the spaces at the start of each line.",
+   "audio": "audio/r4-05.mp3"
+  },
+  {
+   "caption": "A real use: a piece of HTML for a product card, with values in <code>${ }<\/code>. It looks just like the HTML you write in VS Code.",
+   "type": "\nconst product = \"Laptop bag\";\nconst price = 3500;\nconst html = `<div class=\"card\">\n  <h3>${product}<\/h3>\n  <p>Rs ${price}<\/p>\n<\/div>`;\nconsole.log(html);\n",
+   "run": true,
+   "say": "Now a real use. On a website, we often build a small piece of HTML in JavaScript, like a product card. With a template literal, it looks exactly like the HTML you write in VS Code. And the product name and price go straight into their places with dollar curly braces.",
+   "audio": "audio/r4-06.mp3"
+  },
+  {
+   "caption": "Later in this course we put strings like this into a web page with <code>innerHTML<\/code>. For now, the console shows us the HTML text.",
+   "say": "Later in this course, we will put strings like this into a real web page, using inner H T M L. For now, the console shows us the H T M L text. This is one of the main reasons template literals are used everywhere in modern JavaScript.",
+   "audio": "audio/r4-07.mp3"
+  }
+ ]
+}</script></div>
+  <p class="why">Why is this a big help? Web pages are built from HTML text. With <code>+</code> and <code>\n</code>, a small card took many lines of glue. With a template literal, the HTML looks like HTML.</p>
+  <p class="try"><strong>Try this:</strong> pause at the end and add a line <code>&lt;p&gt;In stock&lt;/p&gt;</code> inside the card. Run it again.</p>
+</div>
+
+<div class="task predict" data-id="p4-1">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>How many lines?</h2>
+  <p>Read the code. What will the console show? Pick one answer. (One console.log can print text on more than one line.)</p>
+<textarea class="starter" hidden>
+const poem = `Roses are red
+Violets are blue`;
+
+console.log(poem);
+console.log("The end");
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;Roses are red\nViolets are blue&quot;, &quot;The end&quot;]'><span class="opt-key">A</span>Roses are red
+Violets are blue
+The end</button></li>
+    <li><button type="button" class="option" data-out='[&quot;Roses are red Violets are blue&quot;, &quot;The end&quot;]'><span class="opt-key">B</span>Roses are red Violets are blue
+The end</button></li>
+    <li><button type="button" class="option" data-out='[&quot;SyntaxError&quot;]'><span class="opt-key">C</span>SyntaxError</button></li>
+    <li><button type="button" class="option" data-out='[&quot;Roses are red\\nViolets are blue&quot;, &quot;The end&quot;]'><span class="opt-key">D</span>Roses are red\nViolets are blue
+The end</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> The Enter after "red" is part of the template literal, so the first console.log prints two lines. No <code>\n</code> is needed.</p>
+</div>
+
+<div class="task predict" data-id="p4-2">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>\n inside backticks</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+console.log(`A\nB`);
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;A\nB&quot;]'><span class="opt-key">A</span>A
+B</button></li>
+    <li><button type="button" class="option" data-out='[&quot;A\\nB&quot;]'><span class="opt-key">B</span>A\nB</button></li>
+    <li><button type="button" class="option" data-out='[&quot;AB&quot;]'><span class="opt-key">C</span>AB</button></li>
+    <li><button type="button" class="option" data-out='[&quot;SyntaxError&quot;]'><span class="opt-key">D</span>SyntaxError</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> Backslash codes like <code>\n</code> still work inside a template literal. So this prints A, a new line, and B. (Pressing Enter in the code does the same thing and is easier to read.)</p>
+</div>
+
+<div class="task task-fix code-task" data-id="f4-3">
+  <h2 class="task-title"><span class="badge badge-fix">Fix the bug</span>The address will not print</h2>
+  <p>This code should print the shop name and its address on two lines, but it crashes before anything prints.</p>
+  <ol class="tasks">
+    <li>Run the code and read the error.</li>
+    <li>Fix it with a template literal. Do not use <code>\n</code>.</li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">Chai Corner
+Main Boulevard,
+Gulberg, Lahore</div>
+  <details class="hint"><summary>Need a hint?</summary><p>Which kind of string is allowed to go on to the next line?</p></details>
+<textarea class="starter" hidden>
+// Bug: this crashes before anything prints.
+const shop = "Chai Corner";
+const address = "Main Boulevard,
+Gulberg, Lahore";
+
+console.log(shop);
+console.log(address);
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+<div class="task task-write code-task" data-id="w4-4">
+  <h2 class="task-title"><span class="badge badge-write">Write it yourself</span>A student card</h2>
+  <p>Print a small student card with ONE <code>console.log</code>.</p>
+  <ol class="tasks">
+    <li>Make three <code>const</code> variables: <code>name</code> is "Fatima", <code>program</code> is "BSCS" and <code>semester</code> is 5.</li>
+    <li>Make a template literal on three lines, with the three values in <code>${ }</code>.</li>
+    <li>Print it with ONE console.log. No <code>\n</code>, and no spaces at the start of the lines.</li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">Name: Fatima
+Program: BSCS
+Semester: 5</div>
+  <details class="hint"><summary>Need a hint?</summary><p>Start the 2nd and 3rd lines of the template literal right at the left edge of the editor, with no spaces.</p></details>
+<textarea class="starter" hidden>
+// Write your code below.
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+  <p>
+    <a class="nav-link" href="03-expressions-inside.html">&larr; Previous</a> |
+    <a class="nav-link" href="05-challenge-result-card.html">Next: Challenge &rarr;</a>
+  </p>
+
+<script src="js/scrim.js"></script>
+<script>
+  /* Automatic checks for the tasks on this page. */
+  Scrim.tests["f4-3"] = [
+    ["The output is the shop name, then the address on two lines",
+      r => r.same(['Chai Corner', 'Main Boulevard,\nGulberg, Lahore'])],
+    ["address is a template literal",
+      r => r.has(/address\s*=\s*`/)],
+    ["No \\n is used",
+      r => !/\\n/.test(r.code)],
+  ];
+  Scrim.tests["w4-4"] = [
+    ["The output is the card on three lines",
+      r => r.same(['Name: Fatima\nProgram: BSCS\nSemester: 5'])],
+    ["There is only one console.log",
+      r => r.count(/console\.log\s*\(/) === 1],
+    ["name, program and semester use const",
+      r => ['name', 'program', 'semester'].every(n => r.declared(n) === 'const')],
+    ["${name}, ${program} and ${semester} are used",
+      r => ['name', 'program', 'semester'].every(n => new RegExp('\\$\\{\\s*' + n + '\\s*\\}').test(r.code))],
+    ["No \\n is used",
+      r => !/\\n/.test(r.code)],
+  ];
+</script>
+</body>
+</html>

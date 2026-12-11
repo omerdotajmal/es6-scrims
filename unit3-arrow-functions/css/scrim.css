@@ -1,0 +1,325 @@
+/* =========================================================
+   scrim.css  -  LOOK OF THE EDITORS, REPLAYS AND CONSOLE
+   You do not need to edit this file.
+   ========================================================= */
+
+/* ---------- small coloured label on each task ---------- */
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: white;
+  border-radius: 10px;
+  padding: 2px 9px;
+  margin-right: 6px;
+  vertical-align: 2px;
+}
+.badge-watch   { background-color: #3949ab; }
+.badge-play    { background-color: #546e7a; }
+.badge-predict { background-color: #7b1fa2; }
+.badge-fix     { background-color: #c62828; }
+.badge-write   { background-color: #00897b; }
+.badge-chal    { background-color: #ef6c00; }
+
+/* task boxes (predict, fix, write) */
+.task {
+  background-color: white;
+  border: 1px solid #d0d4e4;
+  border-left: 6px solid #7b1fa2;
+  border-radius: 6px;
+  padding: 12px 18px;
+  margin: 18px 0;
+}
+.task-fix   { border-left-color: #c62828; }
+.task-write { border-left-color: #00897b; }
+.task-title {
+  font-size: 1.1rem;
+  color: #1a237e;
+  margin: 0 0 8px 0;
+}
+
+/* ---------- the editor ---------- */
+.ed {
+  display: flex;
+  background-color: #1e1e2e;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 10px 0 0 0;
+  border: 2px solid #1e1e2e;
+}
+.ed:focus-within { border-color: #7986cb; }
+.ed-readonly:focus-within { border-color: #1e1e2e; }
+.ed-gutter {
+  flex: none;
+  min-width: 2.2em;
+  padding: 10px 8px 10px 6px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: pre;
+  text-align: right;
+  color: #6c7086;
+  background-color: #181825;
+  user-select: none;
+}
+.ed-main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.ed-hl,
+.ed-ta {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  padding: 10px 12px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  tab-size: 2;
+  white-space: pre;
+}
+.ed-hl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  color: #cdd6f4;
+  background: transparent;
+  pointer-events: none;
+}
+.ed-ta {
+  position: relative;
+  color: transparent;
+  background: transparent;
+  caret-color: #f5e0dc;
+  resize: none;
+  outline: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.ed-ta::selection { background-color: rgba(137, 180, 250, 0.35); }
+.ed-readonly .ed-ta { caret-color: transparent; cursor: default; }
+.ed-hl.flash { background-color: rgba(249, 226, 175, 0.12); }
+
+.t-cm      { color: #7f849c; font-style: italic; }
+.t-st      { color: #a6e3a1; }
+.t-interp  { color: #f9e2af; }
+.t-nu      { color: #fab387; }
+.t-kw      { color: #cba6f7; }
+.t-kw-decl { color: #89dceb; font-weight: bold; }
+.t-kw-var  { color: #f38ba8; font-weight: bold; }
+.t-lit     { color: #fab387; }
+.t-fn      { color: #89b4fa; }
+
+/* ---------- buttons under an editor ---------- */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+.btn-s {
+  font-family: Arial, sans-serif;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.btn-s:disabled { opacity: 0.6; cursor: wait; }
+.btn-run   { background-color: #2e7d32; color: white; }
+.btn-check { background-color: #3949ab; color: white; }
+.btn-play  { background-color: #3949ab; color: white; min-width: 8.5em; }
+.btn-ghost { background-color: white; color: #3949ab; border-color: #c5cae9; }
+.btn-s:hover:not(:disabled) { filter: brightness(1.1); }
+.bar-note { color: #555555; font-size: 0.9rem; }
+.done-note { color: #2e7d32; }
+
+/* ---------- the console ---------- */
+.con {
+  background-color: #11111b;
+  border-radius: 6px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  margin: 6px 0;
+  overflow: hidden;
+}
+.con-head {
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9399b2;
+  background-color: #181825;
+  padding: 4px 12px;
+}
+.con-body { padding: 6px 0; }
+.con-line {
+  padding: 2px 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #cdd6f4;
+  border-bottom: 1px solid #1e1e2e;
+}
+.con-line:last-child { border-bottom: 0; }
+.con-empty, .con-sys { color: #7f849c; font-style: italic; }
+.con-warn { color: #f9e2af; background-color: #2b2616; }
+.con-error, .con-error-log { color: #ff8a8a; background-color: #2d1418; }
+
+/* ---------- predict the output ---------- */
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+.option {
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  white-space: pre;
+  background-color: #f3e5f5;
+  color: #222222;
+  border: 2px solid #e1bee7;
+  border-radius: 6px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.option:hover:not(:disabled) { border-color: #7b1fa2; }
+.option:disabled { cursor: default; }
+.option.opt-right { background-color: #e8f5e9; border-color: #2e7d32; }
+.option.opt-wrong { background-color: #ffebee; border-color: #c62828; }
+.opt-key {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 0.75rem;
+  color: #7b1fa2;
+  margin-bottom: 2px;
+}
+.predict-result { margin: 6px 0; }
+.predict-result.ok  { color: #1b5e20; }
+.predict-result.bad { color: #b71c1c; }
+
+/* ---------- automatic checks ---------- */
+.checks {
+  list-style: none;
+  padding: 8px 12px;
+  margin: 6px 0;
+  background-color: #fafafa;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+}
+.checks li { margin: 3px 0; }
+.checks .pass { color: #2e7d32; }
+.checks .fail { color: #c62828; }
+.banner {
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 6px 0;
+}
+.banner.ok  { background-color: #e8f5e9; color: #1b5e20; }
+.banner.bad { background-color: #fff3e0; color: #e65100; }
+
+.hint summary {
+  cursor: pointer;
+  color: #3949ab;
+  margin: 6px 0;
+}
+.hidden { display: none !important; }
+
+/* expected output shown in a task */
+.expected {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  white-space: pre;
+  background-color: #11111b;
+  color: #cdd6f4;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 6px 0;
+  overflow-x: auto;
+}
+
+/* ---------- the code replay ---------- */
+.rp-caption {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  background-color: #e8eaf6;
+  border-radius: 6px;
+  padding: 10px 12px;
+  min-height: 2.8em;
+  margin-top: 6px;
+}
+.rp-count {
+  flex: none;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #3949ab;
+  background-color: white;
+  border-radius: 10px;
+  padding: 2px 8px;
+}
+.rp-text { color: #1a237e; }
+.rp-think {
+  display: block;
+  color: #ef6c00;
+  font-style: normal;
+  font-weight: bold;
+  margin-top: 4px;
+}
+.rp-dots { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.rp-dot {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #c5cae9;
+  background-color: white;
+  color: #7986cb;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.rp-dot.seen { background-color: #e8eaf6; }
+.rp-dot.on { background-color: #3949ab; color: white; border-color: #3949ab; }
+.rp-ctrl .btn-run { margin-left: auto; }
+.rp-transcript summary { cursor: pointer; color: #3949ab; margin: 4px 0; }
+.rp-transcript li { margin-bottom: 4px; }
+
+/* ---------- index page ---------- */
+.progress {
+  font-size: 0.8rem;
+  color: #7986cb;
+  margin-left: 6px;
+}
+.progress.all-done { color: #2e7d32; font-weight: bold; }
+.progress.all-done::before { content: "\2713  "; }
+.reset-progress {
+  background: none;
+  border: 0;
+  color: #9e9e9e;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0;
+}
+
+/* spoken text in the "Read all the steps" list */
+.rp-say {
+  color: #555555;
+  font-size: 0.9rem;
+  margin: 2px 0 6px 0;
+}

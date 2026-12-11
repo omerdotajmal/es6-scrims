@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Arrows as callbacks - ES6 Unit 3: Arrow Functions</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scrim.css">
+</head>
+<body data-unit="es6-u3">
+
+  <p><a class="nav-link" href="index.html">&larr; Back to all pages</a></p>
+
+  <h1 class="page-title">3. Arrow functions as callbacks</h1>
+  <p class="lead">
+    A <strong>callback</strong> is a function that you GIVE to another function, so that it can call it later. You met one in Unit 1: the function inside <code>setTimeout</code>. Callbacks are often tiny, so arrow functions are perfect for them. This is where you will use arrows the most.
+  </p>
+
+<div class="demo">
+  <h2 class="demo-title"><span class="badge badge-watch">Watch</span>Giving a function to a function</h2>
+  <div class="replay" data-id="r3"><script type="application/json">{
+ "start": "",
+ "steps": [
+  {
+   "caption": "From Unit 1: setTimeout gets a function, and calls it after 500 ms.",
+   "type": "setTimeout(function () {\n  console.log(\"Tea is ready\");\n}, 500);\n",
+   "run": true,
+   "say": "Remember set timeout from unit one? We give it a function, and it calls that function later, here after half a second. A function that you give to another function is called a callback. Here the callback is a normal function.",
+   "audio": "audio/r3-01.mp3"
+  },
+  {
+   "caption": "The same callback as an arrow function.",
+   "replace": [
+    "function () {",
+    "() => {"
+   ],
+   "run": true,
+   "say": "Let's write the same callback as an arrow function. We remove the word function, and add the arrow after the empty brackets. It works just the same.",
+   "audio": "audio/r3-02.mp3"
+  },
+  {
+   "caption": "The body is one line, so the braces can go too. Now the whole timer fits on one line.",
+   "replace": [
+    "() => {\n  console.log(\"Tea is ready\");\n}",
+    "() => console.log(\"Tea is ready\")"
+   ],
+   "run": true,
+   "say": "The body has only one line, so we can drop the curly braces too. Now the whole timer fits on a single line. This is why arrow functions are so popular for callbacks.",
+   "audio": "audio/r3-03.mp3"
+  },
+  {
+   "caption": "Our OWN function can take a callback too. <code>calculate<\/code> gets two numbers and an operation, and calls the operation.",
+   "type": "\nconst calculate = (a, b, operation) => operation(a, b);\n\nconsole.log(calculate(6, 3, (x, y) => x + y));\nconsole.log(calculate(6, 3, (x, y) => x * y));\n",
+   "run": true,
+   "say": "We can also write our own functions that take a callback. This function, calculate, takes two numbers, and a third parameter called operation, which is a function. It simply calls operation with the two numbers. Then we call calculate two times, and each time we pass a different arrow function: one adds, one multiplies.",
+   "audio": "audio/r3-04.mp3"
+  },
+  {
+   "caption": "9 and 18: the same calculate, two different operations. And \"Tea is ready\" comes last, because the timer waits.",
+   "say": "We get nine, and eighteen. The same calculate function did two different jobs, because we gave it two different callbacks. And notice that tea is ready comes last, because the timer waits until the normal code is finished.",
+   "audio": "audio/r3-05.mp3"
+  },
+  {
+   "caption": "A common mistake. We want \"Too early!\" after one second. Predict: will it wait?",
+   "type": "\nsetTimeout(console.log(\"Too early!\"), 1000);\n",
+   "pause": true,
+   "say": "Now a very common mistake. We want to print too early after one second, so we put console dot log straight into set timeout. Will it wait one second? Think carefully, then continue.",
+   "audio": "audio/r3-06.mp3"
+  },
+  {
+   "caption": "It printed at once, before \"Tea is ready\". <code>console.log(...)<\/code> with brackets RUNS now. setTimeout got its result, not a function.",
+   "run": true,
+   "say": "It did not wait at all! It printed even before tea is ready. Console dot log with brackets runs immediately. So set timeout did not get a function. It got the result of console dot log, which is undefined. There was nothing left to call later.",
+   "audio": "audio/r3-07.mp3"
+  },
+  {
+   "caption": "The fix: wrap it in an arrow. Now setTimeout gets a function that it can call later.",
+   "replace": [
+    "setTimeout(console.log(\"Too early!\")",
+    "setTimeout(() => console.log(\"On time!\")"
+   ],
+   "run": true,
+   "say": "The fix is to wrap it in an arrow function. Now set timeout gets a function, which says how to print. And it calls that function after one second. So the message is now on time, and it comes last.",
+   "audio": "audio/r3-08.mp3"
+  }
+ ]
+}</script></div>
+  <p class="why">Why does the arrow fix it? <code>console.log("Hi")</code> means "print now". <code>() =&gt; console.log("Hi")</code> means "here is HOW to print, do it when you are ready". A callback must be the second one.</p>
+  <p class="try"><strong>Try this:</strong> pause at the end and add <code>console.log(calculate(6, 3, (x, y) =&gt; x - y));</code>. Then write your own operation that gives back the bigger number.</p>
+</div>
+
+<div class="task predict" data-id="p3-1">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>Your own repeat</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+const repeat = (times, action) =&gt; {
+  for (let i = 1; i &lt;= times; i++) {
+    action(i);
+  }
+};
+
+repeat(3, n =&gt; console.log(`Step ${n}`));
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;Step 1&quot;, &quot;Step 2&quot;, &quot;Step 3&quot;]'><span class="opt-key">A</span>Step 1
+Step 2
+Step 3</button></li>
+    <li><button type="button" class="option" data-out='[&quot;Step n&quot;, &quot;Step n&quot;, &quot;Step n&quot;]'><span class="opt-key">B</span>Step n
+Step n
+Step n</button></li>
+    <li><button type="button" class="option" data-out='[&quot;Step 3&quot;, &quot;Step 3&quot;, &quot;Step 3&quot;]'><span class="opt-key">C</span>Step 3
+Step 3
+Step 3</button></li>
+    <li><button type="button" class="option" data-out='[&quot;undefined&quot;]'><span class="opt-key">D</span>undefined</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> repeat calls the callback 3 times and gives it i each time. Inside the callback that value is called n. The loop uses let and there is no timer, so each call sees its own number.</p>
+</div>
+
+<div class="task predict" data-id="p3-2">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>Which comes first?</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+console.log("A");
+setTimeout(() =&gt; console.log("B"), 0);
+console.log("C");
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;]'><span class="opt-key">A</span>A
+B
+C</button></li>
+    <li><button type="button" class="option" data-out='[&quot;A&quot;, &quot;C&quot;, &quot;B&quot;]'><span class="opt-key">B</span>A
+C
+B</button></li>
+    <li><button type="button" class="option" data-out='[&quot;B&quot;, &quot;A&quot;, &quot;C&quot;]'><span class="opt-key">C</span>B
+A
+C</button></li>
+    <li><button type="button" class="option" data-out='[&quot;A&quot;, &quot;C&quot;]'><span class="opt-key">D</span>A
+C</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> The arrow is a callback: setTimeout keeps it and calls it only after all the normal code is finished, even with 0 ms (Unit 1, page 4).</p>
+</div>
+
+<div class="task task-fix code-task" data-id="f3-3">
+  <h2 class="task-title"><span class="badge badge-fix">Fix the bug</span>The class starts too early</h2>
+  <p>"Class starts!" should come LAST, after the countdown. But it comes right after "Get ready...".</p>
+  <ol class="tasks">
+    <li>Run the code and look at the order of the lines.</li>
+    <li>Fix the first setTimeout so it gets a function. Use an arrow.</li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">Get ready...
+3
+2
+1
+Class starts!</div>
+  <details class="hint"><summary>Need a hint?</summary><p>Compare it with the setTimeout inside the loop. That one works. Why?</p></details>
+<textarea class="starter" hidden>
+// Bug: "Class starts!" should come last.
+console.log("Get ready...");
+
+setTimeout(console.log("Class starts!"), 600);
+
+for (let t = 3; t &gt;= 1; t--) {
+  setTimeout(() =&gt; console.log(t), (4 - t) * 100);
+}
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+<div class="task task-write code-task" data-id="w3-4">
+  <h2 class="task-title"><span class="badge badge-write">Write it yourself</span>A price with a rule</h2>
+  <p>A shop has different discount rules. Write ONE function that takes a price and a rule (a callback), and gives back the price after the rule.</p>
+  <ol class="tasks">
+    <li>Write an arrow function <code>finalPrice</code> that takes <code>price</code> and <code>rule</code> and gives back <code>rule(price)</code>.</li>
+    <li>Print <code>finalPrice(1000, ...)</code> with an arrow rule that takes Rs 100 off.</li>
+    <li>Print <code>finalPrice(1000, ...)</code> again with an arrow rule that gives 20% off (<code>p * 0.8</code>).</li>
+    <li>Do not type 900 or 800 yourself.</li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">900
+800</div>
+  <details class="hint"><summary>Need a hint?</summary><p><code>const finalPrice = (price, rule) =&gt; rule(price);</code> Then: <code>finalPrice(1000, p =&gt; p - 100)</code>.</p></details>
+<textarea class="starter" hidden>
+// Write your code below.
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+  <p>
+    <a class="nav-link" href="02-arrow-shapes.html">&larr; Previous</a> |
+    <a class="nav-link" href="04-arrows-and-this.html">Next: Arrows and this &rarr;</a>
+  </p>
+
+<script src="js/scrim.js"></script>
+<script>
+  /* Automatic checks for the tasks on this page. */
+  Scrim.tests["f3-3"] = [
+    ["The output is: Get ready..., 3, 2, 1, Class starts!",
+      r => r.same(['Get ready...', '3', '2', '1', 'Class starts!'])],
+    ["The first setTimeout gets an arrow function",
+      r => /setTimeout\s*\(\s*\(\s*\)\s*=>\s*\{?\s*console\.log\(\s*["'`]Class/.test(r.code)],
+    ["The word function is not used",
+      r => !r.has(/\bfunction\b/)],
+  ];
+  Scrim.tests["w3-4"] = [
+    ["The output is: 900, 800",
+      r => r.same(['900', '800'])],
+    ["finalPrice is a const arrow function",
+      r => r.has(/const\s+finalPrice\s*=\s*\([^)]*\)\s*=>/)],
+    ["finalPrice is called twice",
+      r => r.count(/finalPrice\s*\(/) >= 2],
+    ["Both rules are arrow functions (3 arrows in all)",
+      r => r.count(/=>/) >= 3],
+    ["900 and 800 are not typed in the code",
+      r => !/\b(900|800)\b/.test(r.code)],
+  ];
+</script>
+</body>
+</html>

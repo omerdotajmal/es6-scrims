@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05. Challenge - ES6 Unit 3: Arrow Functions</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scrim.css">
+</head>
+<body data-unit="es6-u3">
+
+  <p><a class="nav-link" href="index.html">&larr; Back to all pages</a></p>
+
+  <h1 class="page-title">5. Big challenge: update an old tea stall order</h1>
+  <p class="lead">
+    You now know arrow functions, template literals, and let and const. Read the summary first. Then use all three units to update an old program.
+  </p>
+
+<div class="demo">
+  <h2 class="demo-title">Summary</h2>
+  <table class="summary">
+    <tr><th></th><th>Normal function</th><th>Arrow function</th></tr>
+    <tr><td>Written as</td><td><code>function (a, b) { return a + b; }</code></td>
+      <td><code>(a, b) =&gt; a + b</code></td></tr>
+    <tr><td>One parameter</td><td><code>function (n) { ... }</code></td>
+      <td><code>n =&gt; ...</code> (brackets may go)</td></tr>
+    <tr><td>No parameters</td><td><code>function () { ... }</code></td>
+      <td><code>() =&gt; ...</code></td></tr>
+    <tr><td>Give back a value</td><td>always <code>return</code></td>
+      <td>short form: automatic; with <code>{ }</code>: <code>return</code></td></tr>
+    <tr><td>Give back an object</td><td><code>return { a: 1 };</code></td>
+      <td><code>() =&gt; ({ a: 1 })</code></td></tr>
+    <tr><td>Own <code>this</code>?</td><td>yes, set by how it is called</td>
+      <td>no, uses the <code>this</code> around it</td></tr>
+    <tr><td>Use it for</td><td>object methods (short form
+      <code>show() { }</code>)</td><td>small helpers and callbacks</td></tr>
+  </table>
+</div>
+
+<div class="task predict" data-id="p5-1">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>Warm-up: a method with an arrow inside</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+const shop = {
+  name: "Chai Corner",
+  open() {
+    const msg = () =&gt; `${this.name} is open`;
+    return msg();
+  }
+};
+
+console.log(shop.open());
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;Chai Corner is open&quot;]'><span class="opt-key">A</span>Chai Corner is open</button></li>
+    <li><button type="button" class="option" data-out='[&quot;undefined is open&quot;]'><span class="opt-key">B</span>undefined is open</button></li>
+    <li><button type="button" class="option" data-out='[&quot; is open&quot;]'><span class="opt-key">C</span> is open</button></li>
+    <li><button type="button" class="option" data-out='[&quot;TypeError&quot;]'><span class="opt-key">D</span>TypeError</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> open() is a normal method, so its <code>this</code> is shop. The arrow msg has no <code>this</code> of its own, so it uses open()'s <code>this</code>: shop. And the template literal puts the name into the text.</p>
+</div>
+
+<div class="challenge code-task" data-id="c5">
+  <h2 class="challenge-title"><span class="badge badge-chal">Challenge</span>Update the tea stall order</h2>
+  <p>This program was written before ES6. Update it with everything from Units 1, 2 and 3. The output must stay the same.</p>
+  <ol class="tasks">
+    <li><strong>TODO1:</strong> no var. Use const by default and let only for values that change (Unit 1).</li>
+    <li><strong>TODO2:</strong> <code>withTax</code> and <code>line</code> become SHORT arrow functions (no braces, no return).</li>
+    <li><strong>TODO3:</strong> <code>line</code> and the two messages use template literals: no + joining of strings (Unit 2).</li>
+    <li><strong>TODO4:</strong> <code>add</code>, <code>total</code> and <code>ready</code> use <code>this</code>. Should they be arrows? Write them in the short method form <code>add(item, price) { }</code>.</li>
+    <li><strong>TODO5:</strong> the old code needed <code>var self = this</code> to reach the shop from inside the timer. Remove self and use an arrow callback, so <code>this.name</code> works.</li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">Welcome to Chai Corner
+Subtotal: Rs 180
+With tax: Rs 189
+Order ready at Chai Corner!</div>
+  <details class="hint"><summary>Need a hint?</summary><p>If the output suddenly shows undefined or a TypeError about push, you made a method an arrow. Only withTax, line and the timer callback become arrows.</p></details>
+<textarea class="starter" hidden>
+// Tea stall order, written the old way.
+// Update it to ES6 (Units 1, 2 and 3).
+// The output must stay exactly the same.
+
+var shop = {
+  name: "Chai Corner",
+  items: [],
+  add: function (item, price) {
+    this.items.push({ item: item, price: price });
+  },
+  total: function () {
+    var sum = 0;
+    for (var i = 0; i &lt; this.items.length; i++) {
+      sum = sum + this.items[i].price;
+    }
+    return sum;
+  },
+  ready: function () {
+    var self = this;
+    setTimeout(function () {
+      console.log("Order ready at " + self.name + "!");
+    }, 300);
+  }
+};
+
+var withTax = function (amount) {
+  return amount * 105 / 100;
+};
+
+var line = function (label, value) {
+  return label + ": Rs " + value;
+};
+
+shop.add("Chai", 60);
+shop.add("Paratha", 80);
+shop.add("Samosa", 40);
+
+console.log("Welcome to " + shop.name);
+console.log(line("Subtotal", shop.total()));
+console.log(line("With tax", withTax(shop.total())));
+shop.ready();
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+  <p>
+    <a class="nav-link" href="04-arrows-and-this.html">&larr; Previous</a> |
+    <a class="nav-link" href="index.html">Back to all pages</a>
+  </p>
+
+<script src="js/scrim.js"></script>
+<script>
+  /* Automatic checks for the tasks on this page. */
+  Scrim.tests["c5"] = [
+    ["The output is exactly the same as before",
+      r => r.same(["Welcome to Chai Corner", "Subtotal: Rs 180", "With tax: Rs 189", "Order ready at Chai Corner!"])],
+    ["No var is left",
+      r => !r.has(/\bvar\b/)],
+    ["The word function is not used",
+      r => !r.has(/\bfunction\b/)],
+    ["withTax and line are short arrow functions (no return)",
+      r => r.has(/const\s+withTax\s*=\s*\(?\s*amount\s*\)?\s*=>\s*[^{\s]/) && r.has(/const\s+line\s*=\s*\(\s*label\s*,\s*value\s*\)\s*=>\s*[^{\s]/) && r.count(/\breturn\b/) === 1],
+    ["add, total and ready are short methods, not arrows",
+      r => r.has(/\badd\s*\([^)]*\)\s*\{/) && r.has(/\btotal\s*\(\s*\)\s*\{/) && r.has(/\bready\s*\(\s*\)\s*\{/) && !r.has(/\b(add|total|ready)\s*:/)],
+    ["self is gone and the timer gets an arrow",
+      r => !r.has(/\bself\b/) && r.has(/setTimeout\s*\(\s*\(\s*\)\s*=>/)],
+    ["No string is joined with +",
+      r => !r.has(/["'`]\s*\+|\+\s*["'`]/)],
+    ["sum uses let; shop, withTax and line use const",
+      r => r.declared('sum') === 'let' && ['shop', 'withTax', 'line'].every(n => r.declared(n) === 'const')],
+  ];
+</script>
+</body>
+</html>

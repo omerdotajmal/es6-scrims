@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. Backticks and ${ } - ES6 Unit 2: Template Literals</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scrim.css">
+</head>
+<body data-unit="es6-u2">
+
+  <p><a class="nav-link" href="index.html">&larr; Back to all pages</a></p>
+
+  <h1 class="page-title">2. Template literals: backticks and ${ }</h1>
+  <p class="lead">
+    A <strong>template literal</strong> is a string written between backticks <code>`like this`</code> instead of quotes. Inside it, <code>${ }</code> puts a value right into the text. You write the sentence the way it will look, and the values go into their places.
+  </p>
+
+<p class="note">
+  The backtick key <code>`</code> is at the top left of the keyboard, under
+  Esc and next to the 1 key. It is NOT the single quote <code>'</code>.
+</p>
+
+<div class="demo">
+  <h2 class="demo-title"><span class="badge badge-watch">Watch</span>The same sentence with a template literal</h2>
+  <div class="replay" data-id="r2"><script type="application/json">{
+ "start": "",
+ "steps": [
+  {
+   "caption": "This is the <code>+<\/code> code from page 1. It works, but it is full of pieces.",
+   "set": "const name = \"Ali\";\nconst city = \"Lahore\";\n\nconsole.log(\"My name is \" + name + \" and I live in \" + city + \".\");\n",
+   "run": true,
+   "say": "Here is the code from page one, using plus. It prints the right sentence, but we had to cut it into many small pieces to get there.",
+   "audio": "audio/r2-01.mp3"
+  },
+  {
+   "caption": "Now the ES6 way. We open a backtick, write the sentence, and put each value in <code>${ }<\/code>.",
+   "type": "console.log(`My name is ${name} and I live in ${city}.`);\n",
+   "run": true,
+   "say": "Now the E S six way. Instead of quotes, we use backticks. Inside the backticks, we write the sentence exactly as we want to see it. Where a value should go, we write a dollar sign and curly braces, with the variable inside. This is called a template literal.",
+   "audio": "audio/r2-02.mp3"
+  },
+  {
+   "caption": "Both lines print the same sentence. But in the new line you can SEE the spaces and the full stop. We delete the old line.",
+   "del": "console.log(\"My name is \" + name + \" and I live in \" + city + \".\");\n",
+   "say": "Both lines print exactly the same sentence. But look at the new line. You can see every space and the full stop, just like normal text. No pieces, no plus signs. So we delete the old line.",
+   "audio": "audio/r2-03.mp3"
+  },
+  {
+   "caption": "Inside <code>${ }<\/code> you can also do maths. Predict: what will this line print?",
+   "type": "\nconst price = 50;\nconsole.log(`Total: ${price + price}`);\n",
+   "pause": true,
+   "say": "Inside the curly braces, we are not limited to a variable. We can also do maths. Here we write price plus price inside the braces. Will this give one hundred, or fifty fifty? Decide, then continue.",
+   "audio": "audio/r2-04.mp3"
+  },
+  {
+   "caption": "Total: 100. JavaScript works out <code>price + price<\/code> FIRST, and then puts the answer into the text. Trap 2 is gone.",
+   "run": true,
+   "say": "It prints one hundred. JavaScript first works out everything inside the dollar curly braces, and only then puts the answer into the text. So the second trap is gone. No extra brackets needed.",
+   "audio": "audio/r2-05.mp3"
+  },
+  {
+   "caption": "Quotes are no problem either. Both <code>\"<\/code> and <code>'<\/code> can go inside backticks. Trap 3 is gone.",
+   "type": "console.log(`He said \"Salam\" to me`);\n",
+   "run": true,
+   "say": "What about quotes inside the text? Between backticks, double quotes and single quotes are just normal characters. No backslash is needed. The third trap is gone too.",
+   "audio": "audio/r2-06.mp3"
+  },
+  {
+   "caption": "One warning. <code>${ }<\/code> works ONLY between backticks. Between normal quotes it is just text.",
+   "type": "console.log(\"Total: ${price}\");\n",
+   "run": true,
+   "say": "Now one important warning. Here we write dollar sign and curly braces, but between normal double quotes. Let's run it and look at the last line.",
+   "audio": "audio/r2-07.mp3"
+  },
+  {
+   "caption": "See the last line: Total: ${price}. No error, just the wrong text. If you see <code>${<\/code> in your output, check your quotes.",
+   "say": "It printed the dollar sign and the braces as plain text. There is no error, so this bug is easy to miss. Remember: the dollar curly braces only work between backticks. If you ever see a dollar sign in your output, check your quotes first.",
+   "audio": "audio/r2-08.mp3"
+  }
+ ]
+}</script></div>
+  <p class="why">Why is it called a template? Think of a form with empty boxes: "My name is ___ and I live in ___." The backtick string is the form, and each <code>${ }</code> is a box that JavaScript fills in.</p>
+  <p class="try"><strong>Try this:</strong> pause at the end and add a new const <code>age</code>. Then print <code>`Next year I will be ${age + 1}`</code>.</p>
+</div>
+
+<div class="task predict" data-id="p2-1">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>Maths inside ${ }</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+const item = "Chai";
+const cups = 2;
+
+console.log(`${cups} x ${item} = Rs ${cups * 60}`);
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;2 x Chai = Rs 120&quot;]'><span class="opt-key">A</span>2 x Chai = Rs 120</button></li>
+    <li><button type="button" class="option" data-out='[&quot;2 x Chai = Rs cups * 60&quot;]'><span class="opt-key">B</span>2 x Chai = Rs cups * 60</button></li>
+    <li><button type="button" class="option" data-out='[&quot;${cups} x ${item} = Rs ${cups * 60}&quot;]'><span class="opt-key">C</span>${cups} x ${item} = Rs ${cups * 60}</button></li>
+    <li><button type="button" class="option" data-out='[&quot;SyntaxError&quot;]'><span class="opt-key">D</span>SyntaxError</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> Every <code>${ }</code> is worked out and its value is put into the text: 2, Chai, and 2 * 60 = 120. The x and the = outside the boxes are just normal text.</p>
+</div>
+
+<div class="task predict" data-id="p2-2">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>Single quotes</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+const n = 3;
+
+console.log('n is ${n}');
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;n is 3&quot;]'><span class="opt-key">A</span>n is 3</button></li>
+    <li><button type="button" class="option" data-out='[&quot;n is ${n}&quot;]'><span class="opt-key">B</span>n is ${n}</button></li>
+    <li><button type="button" class="option" data-out='[&quot;n is n&quot;]'><span class="opt-key">C</span>n is n</button></li>
+    <li><button type="button" class="option" data-out='[&quot;SyntaxError&quot;]'><span class="opt-key">D</span>SyntaxError</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> These are single quotes <code>'</code>, not backticks <code>`</code>. In a normal string, <code>${n}</code> is just five characters of text. There is no error, which makes this bug easy to miss.</p>
+</div>
+
+<div class="task task-fix code-task" data-id="f2-3">
+  <h2 class="task-title"><span class="badge badge-fix">Fix the bug</span>The welcome shows ${ }</h2>
+  <p>The output shows <code>${name}</code> and <code>${course}</code> instead of the values.</p>
+  <ol class="tasks">
+    <li>Run the code and look at the output.</li>
+    <li>Fix both lines. Do not use <code>+</code>.</li>
+    <li>Press <strong>Check my answer</strong>.</li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">Welcome Sara!
+You joined Web Technologies.</div>
+  <details class="hint"><summary>Need a hint?</summary><p>Look at the first and the last character of each string. Which character turns on <code>${ }</code>?</p></details>
+<textarea class="starter" hidden>
+// Bug: the output shows ${name} instead of the name.
+const name = "Sara";
+const course = "Web Technologies";
+
+console.log("Welcome ${name}!");
+console.log('You joined ${course}.');
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+<div class="task task-write code-task" data-id="w2-4">
+  <h2 class="task-title"><span class="badge badge-write">Write it yourself</span>A price line</h2>
+  <p>Write code that makes the console show exactly the output below.</p>
+  <ol class="tasks">
+    <li>Make three <code>const</code> variables: <code>item</code> is "Biryani", <code>price</code> is 250 and <code>plates</code> is 2.</li>
+    <li>Print ONE template literal. Put the three variables in <code>${ }</code>.</li>
+    <li>Do not type 500 yourself. Let <code>${ }</code> work out <code>plates * price</code>.</li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">2 plates of Biryani cost Rs 500</div>
+  <details class="hint"><summary>Need a hint?</summary><p>The shape is <code>console.log(`${plates} plates of ...`);</code></p></details>
+<textarea class="starter" hidden>
+// Write your code below.
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+  <p>
+    <a class="nav-link" href="01-joining-with-plus.html">&larr; Previous</a> |
+    <a class="nav-link" href="03-expressions-inside.html">Next: Anything inside ${ } &rarr;</a>
+  </p>
+
+<script src="js/scrim.js"></script>
+<script>
+  /* Automatic checks for the tasks on this page. */
+  Scrim.tests["f2-3"] = [
+    ["The output is: Welcome Sara!, You joined Web Technologies.",
+      r => r.same(['Welcome Sara!', 'You joined Web Technologies.'])],
+    ["Both console.log lines use backticks",
+      r => r.count(/console\.log\(\s*`/) === 2],
+    ["No string is joined with +",
+      r => !r.has(/["'`]\s*\+|\+\s*["'`]/)],
+  ];
+  Scrim.tests["w2-4"] = [
+    ["The output is: 2 plates of Biryani cost Rs 500",
+      r => r.same(['2 plates of Biryani cost Rs 500'])],
+    ["item, price and plates use const",
+      r => ['item', 'price', 'plates'].every(n => r.declared(n) === 'const')],
+    ["The line is a template literal with ${item}",
+      r => /`[^`]*\$\{\s*item\s*\}[^`]*`/.test(r.code)],
+    ["plates * price is worked out inside ${ }",
+      r => /\$\{\s*(plates\s*\*\s*price|price\s*\*\s*plates)\s*\}/.test(r.code)],
+    ["500 is not typed in the code",
+      r => !/500/.test(r.code)],
+    ["No string is joined with +",
+      r => !r.has(/["'`]\s*\+|\+\s*["'`]/)],
+  ];
+</script>
+</body>
+</html>

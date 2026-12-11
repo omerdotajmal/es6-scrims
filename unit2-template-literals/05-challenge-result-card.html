@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05. Challenge - ES6 Unit 2: Template Literals</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scrim.css">
+</head>
+<body data-unit="es6-u2">
+
+  <p><a class="nav-link" href="index.html">&larr; Back to all pages</a></p>
+
+  <h1 class="page-title">5. Big challenge: update an old result card</h1>
+  <p class="lead">
+    You now know template literals, and you still remember let and const from Unit 1. Read the summary first. Then update an old program.
+  </p>
+
+<div class="demo">
+  <h2 class="demo-title">Summary</h2>
+  <table class="summary">
+    <tr><th></th><th>Old string with + </th><th>Template literal</th></tr>
+    <tr><td>Written with</td><td><code>"..."</code> or <code>'...'</code></td>
+      <td><code>`...`</code> (backticks)</td></tr>
+    <tr><td>Put a value in</td><td><code>"Hi " + name</code></td>
+      <td><code>`Hi ${name}`</code></td></tr>
+    <tr><td>Maths</td><td><code>"Total: " + (a + b)</code> (brackets
+      needed)</td><td><code>`Total: ${a + b}`</code></td></tr>
+    <tr><td>Quotes inside</td><td><code>\"</code> needed</td>
+      <td>just write <code>"</code> or <code>'</code></td></tr>
+    <tr><td>More than one line</td><td><code>\n</code> only</td>
+      <td>press Enter (spaces at the start are kept)</td></tr>
+    <tr><td>Inside <code>${ }</code></td><td>-</td><td>any expression:
+      variable, maths, method call, <code>? :</code></td></tr>
+  </table>
+</div>
+
+<div class="task predict" data-id="p5-1">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>Warm-up: Unit 1 and Unit 2 together</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+const subject = "JS";
+let score = 40;
+
+{
+  let score = 90;
+}
+
+console.log(`${subject}: ${score &gt;= 50 ? "Pass" : "Fail"} (${score})`);
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;JS: Pass (90)&quot;]'><span class="opt-key">A</span>JS: Pass (90)</button></li>
+    <li><button type="button" class="option" data-out='[&quot;JS: Fail (40)&quot;]'><span class="opt-key">B</span>JS: Fail (40)</button></li>
+    <li><button type="button" class="option" data-out='[&quot;JS: Pass (40)&quot;]'><span class="opt-key">C</span>JS: Pass (40)</button></li>
+    <li><button type="button" class="option" data-out='[&quot;SyntaxError&quot;]'><span class="opt-key">D</span>SyntaxError</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> The <code>let score = 90</code> lives only in its block (Unit 1), so outside the block score is still 40. Then the ternary gives "Fail", and the last box shows 40.</p>
+</div>
+
+<div class="challenge code-task" data-id="c5">
+  <h2 class="challenge-title"><span class="badge badge-chal">Challenge</span>Update the result card</h2>
+  <p>This program was written before ES6. Update it so it has no var and no <code>+</code> joining of strings. The output must stay the same.</p>
+  <ol class="tasks">
+    <li><strong>TODO1:</strong> change every var to <code>const</code> or <code>let</code> (Unit 1 rules).</li>
+    <li><strong>TODO2:</strong> change the five <code>console.log</code> lines to template literals.</li>
+    <li><strong>TODO3:</strong> in the Result line, the whole ternary goes inside ONE <code>${ }</code>.</li>
+    <li><strong>TODO4:</strong> make <code>card</code> ONE template literal over three lines, with <code>${line}</code> at the top and the bottom. No <code>\n</code>.</li>
+    <li><strong>TODO5:</strong> careful with TODO4: if you indent the middle line, the card breaks. Why?</li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">Student: Hina Khan (ID 2410)
+Marks: 78, 85, 91
+Total: 254 out of 300
+Average: 84.7%
+Result: PASS
++------------------+
+|  IUB  CS-304     |
++------------------+</div>
+  <details class="hint"><summary>Need a hint?</summary><p>total changes in the loop, so it is let; so is i. All the others are const. The card starts like this: <code>const card = `${line}</code> and then you press Enter.</p></details>
+<textarea class="starter" hidden>
+// Result card, written the old way.
+// Change it to ES6: no var, and no + joining of strings.
+// The output must stay exactly the same.
+
+var student = "Hina Khan";
+var id = 2410;
+var marks = [78, 85, 91];
+var total = 0;
+
+for (var i = 0; i &lt; marks.length; i++) {
+  total = total + marks[i];
+}
+
+var average = total / marks.length;
+
+console.log("Student: " + student + " (ID " + id + ")");
+console.log("Marks: " + marks.join(", "));
+console.log("Total: " + total + " out of " + marks.length * 100);
+console.log("Average: " + average.toFixed(1) + "%");
+console.log("Result: " + (average &gt;= 50 ? "PASS" : "FAIL"));
+
+var line = "+------------------+";
+var card = line + "\n" +
+           "|  IUB  CS-304     |" + "\n" +
+           line;
+console.log(card);
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+  <p>
+    <a class="nav-link" href="04-multi-line-strings.html">&larr; Previous</a> |
+    <a class="nav-link" href="index.html">Back to all pages</a>
+  </p>
+
+<script src="js/scrim.js"></script>
+<script>
+  /* Automatic checks for the tasks on this page. */
+  Scrim.tests["c5"] = [
+    ["No var is left",
+      r => !r.has(/\bvar\b/)],
+    ["The output is exactly the same as before",
+      r => r.same(["Student: Hina Khan (ID 2410)", "Marks: 78, 85, 91", "Total: 254 out of 300", "Average: 84.7%", "Result: PASS", "+------------------+\n|  IUB  CS-304     |\n+------------------+"])],
+    ["No string is joined with +",
+      r => !r.has(/["'`]\s*\+|\+\s*["'`]/)],
+    ["At least five console.log lines use a template literal",
+      r => r.count(/console\.log\(\s*`/) >= 5],
+    ["card is one template literal, with no \\n",
+      r => r.has(/card\s*=\s*`/) && !/\\n/.test(r.code)],
+    ["student, id, marks, average, line and card use const",
+      r => ['student', 'id', 'marks', 'average', 'line', 'card'].every(n => r.declared(n) === 'const')],
+    ["total and i use let",
+      r => r.declared('total') === 'let' && r.declared('i') === 'let'],
+  ];
+</script>
+</body>
+</html>

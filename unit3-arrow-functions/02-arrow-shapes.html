@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. Arrow shapes - ES6 Unit 3: Arrow Functions</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scrim.css">
+</head>
+<body data-unit="es6-u3">
+
+  <p><a class="nav-link" href="index.html">&larr; Back to all pages</a></p>
+
+  <h1 class="page-title">2. Short body, long body, and returning an object</h1>
+  <p class="lead">
+    An arrow function has two parts: the <strong>parameters</strong> before the <code>=&gt;</code>, and the <strong>body</strong> after it. The body can be ONE value (short form, no return) or a block in <code>{ }</code> (long form, you must write <code>return</code>). One special case: to give back an object, put it in round brackets.
+  </p>
+
+<p class="note">
+  Parameters: <code>() =&gt;</code> none, <code>n =&gt;</code> one,
+  <code>(a, b) =&gt;</code> two or more.<br>
+  Body: <code>=&gt; a + b</code> short form (gives back a + b),
+  <code>=&gt; { ...; return x; }</code> long form.
+</p>
+
+<div class="demo">
+  <h2 class="demo-title"><span class="badge badge-watch">Watch</span>The long form, and an object</h2>
+  <div class="replay" data-id="r2"><script type="application/json">{
+ "start": "",
+ "steps": [
+  {
+   "caption": "When the function needs more than one line, we use braces, and we must write <code>return<\/code>.",
+   "type": "const grade = marks => {\n  if (marks >= 80) {\n    return \"A\";\n  }\n  return \"B or below\";\n};\n\nconsole.log(grade(85));\nconsole.log(grade(60));\n",
+   "run": true,
+   "say": "Sometimes a function needs more than one line, like this grade function with an if inside. Then we use curly braces after the arrow, just like a normal function body. This is the long form. Eighty five gives A, and sixty gives B or below.",
+   "audio": "audio/r2-01.mp3"
+  },
+  {
+   "caption": "We remove the second <code>return<\/code> word. Predict: what will <code>grade(60)<\/code> print now?",
+   "replace": [
+    "return \"B or below\";",
+    "\"B or below\";"
+   ],
+   "pause": true,
+   "say": "Now we remove the word return from the last line, and leave only the text. What will grade of sixty give now? Remember, this function has curly braces. Decide, then press Continue.",
+   "audio": "audio/r2-02.mp3"
+  },
+  {
+   "caption": "A, then <strong>undefined<\/strong>. In the long form, nothing is given back unless you write <code>return<\/code>.",
+   "run": true,
+   "say": "We get A, and then undefined. In the long form with curly braces, nothing comes back unless you write return. The automatic return only works in the short form, with no braces. Many students forget this, so watch for it.",
+   "audio": "audio/r2-03.mp3"
+  },
+  {
+   "caption": "We put <code>return<\/code> back.",
+   "replace": [
+    "  \"B or below\";",
+    "  return \"B or below\";"
+   ],
+   "run": true,
+   "say": "So we put the return back, and everything works again.",
+   "audio": "audio/r2-04.mp3"
+  },
+  {
+   "caption": "Now a function that gives back an OBJECT, in the short form.",
+   "type": "\nconst makeStudent = (name, age) => { name: name, age: age };\nconsole.log(makeStudent(\"Ali\", 20));\n",
+   "run": true,
+   "say": "Now a special case. We want a function that gives back an object, with a name and an age. We write it in the short form, with the object right after the arrow. Let's run it.",
+   "audio": "audio/r2-05.mp3"
+  },
+  {
+   "caption": "SyntaxError, and nothing printed. JavaScript reads <code>{<\/code> after the arrow as the START OF A BODY, not as an object. The fix: put the object in round brackets.",
+   "replace": [
+    "=> { name: name, age: age }",
+    "=> ({ name: name, age: age })"
+   ],
+   "run": true,
+   "say": "Syntax Error, and nothing printed. Curly braces have two jobs in JavaScript. They can make an object, or they can start a block of code. Right after an arrow, JavaScript always thinks they start a function body. The fix is to wrap the object in round brackets. Now JavaScript knows it is a value, and we get the object back.",
+   "audio": "audio/r2-06.mp3"
+  }
+ ]
+}</script></div>
+  <p class="why">Why the brackets? Braces have two jobs in JavaScript: a block of code, and an object. Right after <code>=&gt;</code>, JavaScript always takes them as a block. Round brackets say: this is a value.</p>
+  <p class="try"><strong>Try this:</strong> pause at the end and write <code>grade</code> in the short form with a ternary from Unit 2: <code>marks =&gt; marks &gt;= 80 ? "A" : "B or below"</code>.</p>
+</div>
+
+<div class="task predict" data-id="p2-1">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>Giving back an object?</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+const info = () =&gt; { city: "Multan" };
+
+console.log(info());
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;{ city: \&quot;Multan\&quot; }&quot;]'><span class="opt-key">A</span>{ city: "Multan" }</button></li>
+    <li><button type="button" class="option" data-out='[&quot;undefined&quot;]'><span class="opt-key">B</span>undefined</button></li>
+    <li><button type="button" class="option" data-out='[&quot;SyntaxError&quot;]'><span class="opt-key">C</span>SyntaxError</button></li>
+    <li><button type="button" class="option" data-out='[&quot;Multan&quot;]'><span class="opt-key">D</span>Multan</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> The braces are read as a function BODY. Inside it, <code>city:</code> is a label (a rare old feature) and "Multan" is just a value that is not returned. So the function gives back undefined. With <code>({ city: "Multan" })</code> it would give back the object.</p>
+</div>
+
+<div class="task predict" data-id="p2-2">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>Short and long</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+const area = (w, h) =&gt; w * h;
+const perimeter = (w, h) =&gt; {
+  return 2 * (w + h);
+};
+
+console.log(area(3, 4), perimeter(3, 4));
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;12 14&quot;]'><span class="opt-key">A</span>12 14</button></li>
+    <li><button type="button" class="option" data-out='[&quot;7 14&quot;]'><span class="opt-key">B</span>7 14</button></li>
+    <li><button type="button" class="option" data-out='[&quot;12 undefined&quot;]'><span class="opt-key">C</span>12 undefined</button></li>
+    <li><button type="button" class="option" data-out='[&quot;SyntaxError&quot;]'><span class="opt-key">D</span>SyntaxError</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> area uses the short form: 3 * 4 = 12. perimeter uses the long form WITH return: 2 * (3 + 4) = 14. Both give back their value.</p>
+</div>
+
+<div class="task task-fix code-task" data-id="f2-3">
+  <h2 class="task-title"><span class="badge badge-fix">Fix the bug</span>Two broken arrows</h2>
+  <p>This code should print the three lines below. Two of the three arrow functions have a bug.</p>
+  <ol class="tasks">
+    <li>Run the code and read the error. Fix that one first.</li>
+    <li>Run again and find the second bug.</li>
+    <li>Keep all three as arrow functions.</li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">27
+Sana Malik
+{ name: "sana12", active: true }</div>
+  <details class="hint"><summary>Need a hint?</summary><p>One arrow has braces but no return. The other one gives back an object without round brackets.</p></details>
+<textarea class="starter" hidden>
+// Bug: this should print the three lines shown above.
+const cube = n =&gt; { n * n * n };
+const fullName = (first, last) =&gt; `${first} ${last}`;
+const makeUser = name =&gt; { name: name, active: true };
+
+console.log(cube(3));
+console.log(fullName("Sana", "Malik"));
+console.log(makeUser("sana12"));
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+<div class="task task-write code-task" data-id="w2-4">
+  <h2 class="task-title"><span class="badge badge-write">Write it yourself</span>Write three arrows</h2>
+  <p>The console.log lines are ready. Write the three functions above them, so the output is exactly the lines below.</p>
+  <ol class="tasks">
+    <li><code>isEven</code> takes n and gives back <code>n % 2 === 0</code>.</li>
+    <li><code>tag</code> takes name and marks and gives back a template literal like <code>Ali: 88</code>.</li>
+    <li><code>sayHi</code> takes nothing and gives back "Hi!".</li>
+    <li>Use the short form for all three: no braces, no <code>return</code>.</li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">true
+false
+Ali: 88
+Hi!</div>
+  <details class="hint"><summary>Need a hint?</summary><p><code>const isEven = n =&gt; n % 2 === 0;</code> is the first one. For tag you need brackets around the two parameters.</p></details>
+<textarea class="starter" hidden>
+// Write the three arrow functions here.
+
+
+
+// Do not change the lines below.
+console.log(isEven(10));
+console.log(isEven(7));
+console.log(tag("Ali", 88));
+console.log(sayHi());
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+  <p>
+    <a class="nav-link" href="01-function-to-arrow.html">&larr; Previous</a> |
+    <a class="nav-link" href="03-arrows-as-callbacks.html">Next: Arrows as callbacks &rarr;</a>
+  </p>
+
+<script src="js/scrim.js"></script>
+<script>
+  /* Automatic checks for the tasks on this page. */
+  Scrim.tests["f2-3"] = [
+    ["The output is the three lines above",
+      r => r.same(['27', 'Sana Malik', '{ name: "sana12", active: true }'])],
+    ["cube is still an arrow function",
+      r => r.has(/const\s+cube\s*=\s*\(?\s*n\s*\)?\s*=>/)],
+    ["makeUser is still an arrow function",
+      r => r.has(/const\s+makeUser\s*=\s*\(?\s*name\s*\)?\s*=>/)],
+    ["The word function is not used",
+      r => !r.has(/\bfunction\b/)],
+  ];
+  Scrim.tests["w2-4"] = [
+    ["The output is: true, false, Ali: 88, Hi!",
+      r => r.same(['true', 'false', 'Ali: 88', 'Hi!'])],
+    ["isEven, tag and sayHi are const arrow functions",
+      r => ['isEven', 'tag', 'sayHi'].every(n => new RegExp('const\\s+' + n + '\\s*=\\s*(\\([^)]*\\)|\\w+)\\s*=>').test(r.src))],
+    ["tag gives back a template literal",
+      r => /tag\s*=\s*\([^)]*\)\s*=>\s*`/.test(r.src)],
+    ["Short form only: no return",
+      r => !r.has(/\breturn\b/)],
+    ["The word function is not used",
+      r => !r.has(/\bfunction\b/)],
+  ];
+</script>
+</body>
+</html>

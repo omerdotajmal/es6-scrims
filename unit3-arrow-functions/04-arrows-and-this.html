@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. Arrows and this - ES6 Unit 3: Arrow Functions</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scrim.css">
+</head>
+<body data-unit="es6-u3">
+
+  <p><a class="nav-link" href="index.html">&larr; Back to all pages</a></p>
+
+  <h1 class="page-title">4. Arrow functions and this</h1>
+  <p class="lead">
+    Inside a method of an object, <code>this</code> means the object. A normal function gets its OWN <code>this</code> when it is called. An arrow function does NOT: it uses the <code>this</code> of the code around it. That makes arrows WRONG as methods, but GREAT for callbacks inside methods.
+  </p>
+
+<div class="demo">
+  <h2 class="demo-title"><span class="badge badge-watch">Watch</span>Where this comes from</h2>
+  <div class="replay" data-id="r4"><script type="application/json">{
+ "start": "",
+ "steps": [
+  {
+   "caption": "An object with a method. Inside <code>show<\/code>, <code>this<\/code> is the object, so <code>this.code<\/code> is CS-304.",
+   "type": "const course = {\n  code: \"CS-304\",\n  show: function () {\n    console.log(`Course: ${this.code}`);\n  }\n};\n\ncourse.show();\n",
+   "run": true,
+   "say": "Here is an object called course, with a property code, and a method called show. Inside a method, the word this means the object the method belongs to. So this dot code is C S three zero four.",
+   "audio": "audio/r4-01.mp3"
+  },
+  {
+   "caption": "We make the method an arrow function. Predict: what will it print?",
+   "replace": [
+    "show: function () {",
+    "show: () => {"
+   ],
+   "pause": true,
+   "say": "Now we change the method into an arrow function. Arrow functions are shorter, so this looks like a good idea. But what will it print? Make your prediction, then press Continue.",
+   "audio": "audio/r4-02.mp3"
+  },
+  {
+   "caption": "Course: undefined. The arrow has no <code>this<\/code> of its own. It takes <code>this<\/code> from OUTSIDE the object, and out there <code>this<\/code> is not the course.",
+   "run": true,
+   "say": "Course undefined. Here is the reason. An arrow function does not have its own this. It borrows this from the code around it. The code around the object is the top of the file, and there, this is not the course. So the arrow cannot see the code.",
+   "audio": "audio/r4-03.mp3"
+  },
+  {
+   "caption": "So methods should NOT be arrows. ES6 also gave us a short way to write a normal method: just the name and the brackets.",
+   "replace": [
+    "show: () => {",
+    "show() {"
+   ],
+   "run": true,
+   "say": "So, for methods, do not use arrow functions. E S six gives us a short way to write a normal method: just the name, the round brackets, and the curly braces. No colon, and no word function. Now this is the course again.",
+   "audio": "audio/r4-04.mp3"
+  },
+  {
+   "caption": "Now the other side. A method starts a timer, and the timer's callback uses <code>this<\/code>. Predict: what will it print?",
+   "type": "\nconst quiz = {\n  name: \"Quiz 1\",\n  start() {\n    setTimeout(function () {\n      console.log(`${this.name} time is over`);\n    }, 300);\n  }\n};\n\nquiz.start();\n",
+   "pause": true,
+   "say": "Now let's see where arrows are useful. Here is a quiz object. Its start method sets a timer, and the timer's callback prints the quiz name using this. The callback is a normal function. What will it print? Think, then continue.",
+   "audio": "audio/r4-05.mp3"
+  },
+  {
+   "caption": "\" time is over\": the name is missing! The callback is a NORMAL function, so it gets its own <code>this<\/code> when setTimeout calls it, and that is not quiz.",
+   "run": true,
+   "say": "The name is missing! The callback is a normal function, so it gets its own this when it is called. But set timeout calls it on its own, not through the quiz object. So inside the callback, this is not the quiz any more.",
+   "audio": "audio/r4-06.mp3"
+  },
+  {
+   "caption": "We make the callback an arrow. Now it uses the <code>this<\/code> of <code>start()<\/code>, which is quiz.",
+   "replace": [
+    "setTimeout(function () {",
+    "setTimeout(() => {"
+   ],
+   "run": true,
+   "say": "Now we change the callback into an arrow function. An arrow has no this of its own, so it borrows the this from start. And inside start, this is the quiz. Now we get quiz one time is over.",
+   "audio": "audio/r4-07.mp3"
+  },
+  {
+   "caption": "The rule: <strong>methods<\/strong> are normal (<code>show() { }<\/code>). <strong>Callbacks inside methods<\/strong> are arrows.",
+   "say": "So here is the rule to remember. Methods of an object are normal functions, best written in the short method form. But callbacks inside those methods, like timers, should be arrow functions, so they keep the this of the method.",
+   "audio": "audio/r4-08.mp3"
+  }
+ ]
+}</script></div>
+  <p class="why">Why did the normal callback lose quiz? A normal function's <code>this</code> depends on HOW it is called. setTimeout calls it on its own, not as <code>quiz.something()</code>, so <code>this</code> is not quiz. An arrow does not care how it is called.</p>
+  <p class="try"><strong>Try this:</strong> pause at the end and add a second property <code>minutes: 20</code> to quiz. Print <code>`${this.name}: ${this.minutes} minutes`</code> in start(), before the timer.</p>
+</div>
+
+<div class="task predict" data-id="p4-1">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>An arrow as a method</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+const phone = {
+  brand: "Nokia",
+  info: () =&gt; `Brand: ${this.brand}`
+};
+
+console.log(phone.info());
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;Brand: Nokia&quot;]'><span class="opt-key">A</span>Brand: Nokia</button></li>
+    <li><button type="button" class="option" data-out='[&quot;Brand: undefined&quot;]'><span class="opt-key">B</span>Brand: undefined</button></li>
+    <li><button type="button" class="option" data-out='[&quot;TypeError&quot;]'><span class="opt-key">C</span>TypeError</button></li>
+    <li><button type="button" class="option" data-out='[&quot;Brand: this.brand&quot;]'><span class="opt-key">D</span>Brand: this.brand</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> info is an arrow, so <code>this</code> is not phone. It is the <code>this</code> outside the object, which has no brand. So we get undefined. Write <code>info() { return `Brand: ${this.brand}`; }</code> instead.</p>
+</div>
+
+<div class="task predict" data-id="p4-2">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>An arrow callback in a method</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+const counter = {
+  count: 0,
+  start() {
+    setTimeout(() =&gt; {
+      this.count = this.count + 1;
+      console.log(this.count);
+    }, 0);
+  }
+};
+
+counter.start();
+counter.start();
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;1&quot;, &quot;2&quot;]'><span class="opt-key">A</span>1
+2</button></li>
+    <li><button type="button" class="option" data-out='[&quot;1&quot;, &quot;1&quot;]'><span class="opt-key">B</span>1
+1</button></li>
+    <li><button type="button" class="option" data-out='[&quot;NaN&quot;, &quot;NaN&quot;]'><span class="opt-key">C</span>NaN
+NaN</button></li>
+    <li><button type="button" class="option" data-out='[&quot;undefined&quot;, &quot;undefined&quot;]'><span class="opt-key">D</span>undefined
+undefined</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> start() is a normal method, so its <code>this</code> is counter. The arrow callback uses that same <code>this</code>. Both timers add 1 to counter.count: 1, then 2. With a normal function callback you would get NaN twice.</p>
+</div>
+
+<div class="task task-fix code-task" data-id="f4-3">
+  <h2 class="task-title"><span class="badge badge-fix">Fix the bug</span>The wallet forgets its owner</h2>
+  <p>The wallet should print the owner and the money left, but it prints undefined and NaN.</p>
+  <ol class="tasks">
+    <li>Run the code and look at the output.</li>
+    <li>Fix <code>spend</code> so <code>this</code> is the wallet. Use the short method form <code>spend(amount) { }</code>.</li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">Hira has Rs 380 left
+Hira has Rs 300 left</div>
+  <details class="hint"><summary>Need a hint?</summary><p>Which kind of function should a method be: an arrow, or a normal one?</p></details>
+<textarea class="starter" hidden>
+// Bug: the output shows undefined and NaN.
+const wallet = {
+  owner: "Hira",
+  balance: 500,
+  spend: (amount) =&gt; {
+    this.balance = this.balance - amount;
+    console.log(`${this.owner} has Rs ${this.balance} left`);
+  }
+};
+
+wallet.spend(120);
+wallet.spend(80);
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+<div class="task task-write code-task" data-id="w4-4">
+  <h2 class="task-title"><span class="badge badge-write">Write it yourself</span>The class bell</h2>
+  <p>Write an object whose method rings a bell three times, with timers.</p>
+  <ol class="tasks">
+    <li>Make a <code>const</code> object <code>bell</code> with a property <code>sound</code>: "Ring".</li>
+    <li>Give it a method <code>ring(times)</code> in the short method form.</li>
+    <li>In ring, write a <code>for</code> loop with <code>let i</code> from 1 to times. In each turn, call setTimeout with an ARROW callback that prints <code>`${this.sound} ${i}`</code> after <code>i * 100</code> ms.</li>
+    <li>Call <code>bell.ring(3);</code></li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">Ring 1
+Ring 2
+Ring 3</div>
+  <details class="hint"><summary>Need a hint?</summary><p>The callback must be an arrow, so that <code>this</code> is still the bell. The loop must use let, so each timer has its own i (Unit 1).</p></details>
+<textarea class="starter" hidden>
+// Write your code below.
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+  <p>
+    <a class="nav-link" href="03-arrows-as-callbacks.html">&larr; Previous</a> |
+    <a class="nav-link" href="05-challenge-tea-stall.html">Next: Challenge &rarr;</a>
+  </p>
+
+<script src="js/scrim.js"></script>
+<script>
+  /* Automatic checks for the tasks on this page. */
+  Scrim.tests["f4-3"] = [
+    ["The output is: Hira has Rs 380 left, Hira has Rs 300 left",
+      r => r.same(['Hira has Rs 380 left', 'Hira has Rs 300 left'])],
+    ["spend is not an arrow function",
+      r => !r.has(/spend\s*:\s*(\([^)]*\)|\w+)\s*=>/)],
+    ["spend uses the short method form spend(amount) { }",
+      r => r.has(/spend\s*\(\s*amount\s*\)\s*\{/)],
+  ];
+  Scrim.tests["w4-4"] = [
+    ["The output is: Ring 1, Ring 2, Ring 3",
+      r => r.same(['Ring 1', 'Ring 2', 'Ring 3'])],
+    ["ring uses the short method form ring(times) { }",
+      r => r.has(/ring\s*\(\s*times\s*\)\s*\{/)],
+    ["The loop uses let i",
+      r => r.has(/for\s*\(\s*let\s+i\b/)],
+    ["setTimeout gets an arrow function",
+      r => r.has(/setTimeout\s*\(\s*\(\s*\)\s*=>/)],
+    ["The callback prints ${this.sound}",
+      r => /\$\{\s*this\.sound\s*\}/.test(r.code)],
+    ["The word function is not used",
+      r => !r.has(/\bfunction\b/)],
+  ];
+</script>
+</body>
+</html>

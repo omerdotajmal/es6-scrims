@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01. From function to arrow - ES6 Unit 3: Arrow Functions</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scrim.css">
+</head>
+<body data-unit="es6-u3">
+
+  <p><a class="nav-link" href="index.html">&larr; Back to all pages</a></p>
+
+  <h1 class="page-title">1. From function to arrow function</h1>
+  <p class="lead">
+    In JavaScript a function is a value, just like a number or a string. So we can store a function in a <code>const</code>. An <strong>arrow function</strong> is a shorter way to write such a function. In the replay we take a normal function and make it shorter, one step at a time.
+  </p>
+
+<div class="demo">
+  <h2 class="demo-title"><span class="badge badge-watch">Watch</span>Four lines become one</h2>
+  <div class="replay" data-id="r1"><script type="application/json">{
+ "start": "",
+ "steps": [
+  {
+   "caption": "A normal function that gives back the square of a number. We call it with 4.",
+   "type": "function square(n) {\n  return n * n;\n}\n\nconsole.log(square(4));\n",
+   "run": true,
+   "say": "Here is a normal function called square. It takes a number n, and returns n times n. We call it with four, and it prints sixteen. Nothing new so far.",
+   "audio": "audio/r1-01.mp3"
+  },
+  {
+   "caption": "A function is a value, so we can store it in a <code>const<\/code>. This is called a <strong>function expression<\/strong>.",
+   "replace": [
+    "function square(n) {",
+    "const square = function (n) {"
+   ],
+   "say": "In JavaScript, a function is a value, just like a number or a string. So we can store it in a const, called square. The function itself has no name now. This is called a function expression. It works in exactly the same way.",
+   "audio": "audio/r1-02.mp3"
+  },
+  {
+   "caption": "It is now a normal const line, so it ends with a semicolon. It still prints 16.",
+   "replace": [
+    "}\n\nconsole",
+    "};\n\nconsole"
+   ],
+   "run": true,
+   "say": "Because this is now a normal const line, it ends with a semicolon after the closing brace. We run it, and we still get sixteen.",
+   "audio": "audio/r1-03.mp3"
+  },
+  {
+   "caption": "<strong>Arrow, step 1:<\/strong> remove the word <code>function<\/code> and put an arrow <code>=&gt;<\/code> after the brackets.",
+   "replace": [
+    "function (n) {",
+    "(n) => {"
+   ],
+   "run": true,
+   "say": "Now we turn it into an arrow function. Step one. We remove the word function, and after the brackets we write an arrow: an equals sign and a greater than sign. Run it. Still sixteen. That is the arrow function.",
+   "audio": "audio/r1-04.mp3"
+  },
+  {
+   "caption": "<strong>Step 2:<\/strong> there is only ONE parameter, so the brackets around n can go.",
+   "replace": [
+    "(n) => {",
+    "n => {"
+   ],
+   "say": "Step two. Our function has only one parameter, n. With exactly one parameter, the round brackets are not needed, so we can remove them.",
+   "audio": "audio/r1-05.mp3"
+  },
+  {
+   "caption": "<strong>Step 3:<\/strong> the body is only a <code>return<\/code> line. Remove the braces AND the word return. The value after the arrow is given back by itself.",
+   "replace": [
+    "{\n  return n * n;\n}",
+    "n * n"
+   ],
+   "run": true,
+   "say": "Step three, the biggest one. The whole body is just one return line. So we remove the curly braces and the word return. Whatever comes after the arrow is given back automatically. This is called an implicit return. Run it, and we still get sixteen. Four lines have become one.",
+   "audio": "audio/r1-06.mp3"
+  },
+  {
+   "caption": "Read it as: \"square takes n and gives n times n\". With TWO parameters, the brackets are needed.",
+   "type": "\nconst add = (a, b) => a + b;\nconsole.log(add(2, 3));\n",
+   "run": true,
+   "say": "You can read it like a sentence: square takes n, and gives n times n. Here is a second one, add. It has two parameters, a and b. With two or more parameters, the round brackets are required. Add two and three gives five.",
+   "audio": "audio/r1-07.mp3"
+  },
+  {
+   "caption": "With NO parameters, we write empty brackets <code>()<\/code>.",
+   "type": "\nconst hello = () => \"Assalam o Alaikum!\";\nconsole.log(hello());\n",
+   "run": true,
+   "say": "And with no parameters at all, we write empty round brackets before the arrow. Hello takes nothing and gives back a greeting. So the rule for brackets is simple: exactly one parameter, brackets optional. Zero, or two or more, brackets required.",
+   "audio": "audio/r1-08.mp3"
+  }
+ ]
+}</script></div>
+  <p class="why">Why is the short form allowed? When the body is just one value, the braces and <code>return</code> say nothing new. Giving back the value after the arrow is called an <strong>implicit return</strong> (a return you do not write).</p>
+  <p class="try"><strong>Try this:</strong> pause at the end and write <code>const cube = n =&gt; ...</code> that gives n * n * n. Print <code>cube(3)</code>.</p>
+</div>
+
+<div class="task predict" data-id="p1-1">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>A short arrow</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+const double = x =&gt; x * 2;
+
+console.log(double(7));
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;14&quot;]'><span class="opt-key">A</span>14</button></li>
+    <li><button type="button" class="option" data-out='[&quot;x * 2&quot;]'><span class="opt-key">B</span>x * 2</button></li>
+    <li><button type="button" class="option" data-out='[&quot;undefined&quot;]'><span class="opt-key">C</span>undefined</button></li>
+    <li><button type="button" class="option" data-out='[&quot;SyntaxError&quot;]'><span class="opt-key">D</span>SyntaxError</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> <code>x =&gt; x * 2</code> takes x and gives back x * 2. With 7 that is 14.</p>
+</div>
+
+<div class="task predict" data-id="p1-2">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>Braces without return</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+const triple = x =&gt; { x * 3 };
+
+console.log(triple(5));
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;15&quot;]'><span class="opt-key">A</span>15</button></li>
+    <li><button type="button" class="option" data-out='[&quot;undefined&quot;]'><span class="opt-key">B</span>undefined</button></li>
+    <li><button type="button" class="option" data-out='[&quot;SyntaxError&quot;]'><span class="opt-key">C</span>SyntaxError</button></li>
+    <li><button type="button" class="option" data-out='[&quot;NaN&quot;]'><span class="opt-key">D</span>NaN</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> With braces <code>{ }</code>, the body is a normal function body, and nothing is given back without <code>return</code>. A function that returns nothing gives <code>undefined</code>. Write either <code>x =&gt; x * 3</code> or <code>x =&gt; { return x * 3; }</code>.</p>
+</div>
+
+<div class="demo">
+  <h2 class="demo-title"><span class="badge badge-play">Play</span>Your sandbox</h2>
+  <p>Try your own arrow functions. For example: write <code>half</code> that gives back n / 2, and <code>isBig</code> that gives back <code>n &gt; 100</code>.</p>
+  <div class="playground" data-id="pg1">
+<textarea class="starter" hidden>
+// Write any code and press Run (or Ctrl + Enter).
+const square = n =&gt; n * n;
+console.log(square(9));
+</textarea>
+  </div>
+</div>
+
+  <p>
+    <a class="nav-link" href="index.html">&larr; All pages</a> |
+    <a class="nav-link" href="02-arrow-shapes.html">Next: Arrow shapes &rarr;</a>
+  </p>
+
+<script src="js/scrim.js"></script>
+</body>
+</html>

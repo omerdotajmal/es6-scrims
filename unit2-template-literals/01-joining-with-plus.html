@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01. Joining with + - ES6 Unit 2: Template Literals</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scrim.css">
+</head>
+<body data-unit="es6-u2">
+
+  <p><a class="nav-link" href="index.html">&larr; Back to all pages</a></p>
+
+  <h1 class="page-title">1. The old way: joining strings with +</h1>
+  <p class="lead">
+    Before ES6, the only way to put a value into a sentence was to cut the sentence into pieces and join the pieces with <code>+</code>. This is called <strong>concatenation</strong>. It works, but it has three traps. Watch the replay to see them.
+  </p>
+
+<div class="demo">
+  <h2 class="demo-title"><span class="badge badge-watch">Watch</span>Three traps of +</h2>
+  <div class="replay" data-id="r1"><script type="application/json">{
+ "start": "",
+ "steps": [
+  {
+   "caption": "We have a name and a city. We join them into one sentence with <code>+<\/code>.",
+   "type": "const name = \"Ali\";\nconst city = \"Lahore\";\n\nconsole.log(\"My name is\" + name + \"and I live in\" + city);\n",
+   "run": true,
+   "say": "In almost every program, we need to put values into sentences. A name in a greeting, a price in a bill. Before E S six, we did this with the plus sign. Here we have a name and a city, and we join them into one sentence with plus. Look at the output carefully.",
+   "audio": "audio/r1-01.mp3"
+  },
+  {
+   "caption": "<strong>Trap 1:<\/strong> the words are stuck together. <code>+<\/code> never adds a space. We must put every space inside the quotes ourselves.",
+   "replace": [
+    "\"My name is\" + name + \"and I live in\" + city",
+    "\"My name is \" + name + \" and I live in \" + city + \".\""
+   ],
+   "run": true,
+   "say": "My name is Ali and I live in Lahore, but with no spaces! The words are glued together. This is the first trap. The plus sign never adds a space for you. So we have to put a space inside the quotes, at the end of one piece and at the start of the next. Now it reads correctly.",
+   "audio": "audio/r1-02.mp3"
+  },
+  {
+   "caption": "Now a number. Two cups of chai cost 50 each. We print the total. Predict: what will it print?",
+   "type": "\nconst price = 50;\nconsole.log(\"Total: \" + price + price);\n",
+   "pause": true,
+   "say": "Now let's try a number. One cup of chai costs fifty rupees, and we want the total for two cups. We write total, plus price, plus price. Before you continue, decide: will it print one hundred, or something else?",
+   "audio": "audio/r1-03.mp3"
+  },
+  {
+   "caption": "<strong>Trap 2:<\/strong> Total: 5050! <code>+<\/code> works from left to right. <code>\"Total: \" + 50<\/code> is already a string, so the second <code>+<\/code> JOINS 50 instead of adding it.",
+   "run": true,
+   "say": "It prints fifty fifty! This is the second trap. JavaScript reads the plus signs from left to right. Total, plus fifty, is already a string. So the next plus does not add. It just glues another fifty onto the text. The same plus sign does two different jobs, and it is easy to get the wrong one.",
+   "audio": "audio/r1-04.mp3"
+  },
+  {
+   "caption": "Brackets fix it: the maths in the brackets happens first.",
+   "replace": [
+    "\"Total: \" + price + price",
+    "\"Total: \" + (price + price)"
+   ],
+   "run": true,
+   "say": "To fix it, we put brackets around price plus price. The brackets are worked out first, so the two numbers are added, and then the answer, one hundred, is joined to the text.",
+   "audio": "audio/r1-05.mp3"
+  },
+  {
+   "caption": "<strong>Trap 3:<\/strong> quotes inside a string. We want to print: He said \"Salam\" to me.",
+   "type": "\nconsole.log(\"He said \"Salam\" to me\");\n",
+   "run": true,
+   "say": "Here is the third trap. We want to print a sentence that has quotes inside it: he said, Salam, to me. Let's run it.",
+   "audio": "audio/r1-06.mp3"
+  },
+  {
+   "caption": "SyntaxError, and nothing printed at all. The second <code>\"<\/code> ENDS the string. We must write <code>\\\"<\/code> (a backslash before the quote) to keep it inside.",
+   "replace": [
+    "\"He said \"Salam\" to me\"",
+    "\"He said \\\"Salam\\\" to me\""
+   ],
+   "run": true,
+   "say": "A Syntax Error, and nothing printed at all. The second double quote closes the string too early, and JavaScript is confused. The old fix is a backslash before each inner quote. The backslash says: this quote is part of the text, it does not end the string.",
+   "audio": "audio/r1-07.mp3"
+  },
+  {
+   "caption": "It works, but look at this code: plus signs, quotes, brackets and backslashes everywhere. It is hard to read and easy to break. The next page shows the ES6 way.",
+   "say": "So it works, but look at the code now. Plus signs, quotes, brackets, and backslashes everywhere. It is hard to read, and very easy to break. On the next page, you will see the E S six way, which fixes all three traps at once.",
+   "audio": "audio/r1-08.mp3"
+  }
+ ]
+}</script></div>
+  <p class="why">Why so many traps? With <code>+</code> you are not writing a sentence. You are writing small pieces and gluing them, and you must think about every space, every quote and every number yourself.</p>
+  <p class="try"><strong>Try this:</strong> pause at the end and remove the brackets around <code>price + price</code> again. Then write <code>(price + price) + " Rs"</code> in a new console.log. Which one adds and which one joins?</p>
+</div>
+
+<div class="task predict" data-id="p1-1">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>A string and two numbers</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+const a = 5;
+const b = 10;
+
+console.log("Sum: " + a + b);
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;Sum: 15&quot;]'><span class="opt-key">A</span>Sum: 15</button></li>
+    <li><button type="button" class="option" data-out='[&quot;Sum: 510&quot;]'><span class="opt-key">B</span>Sum: 510</button></li>
+    <li><button type="button" class="option" data-out='[&quot;Sum: a + b&quot;]'><span class="opt-key">C</span>Sum: a + b</button></li>
+    <li><button type="button" class="option" data-out='[&quot;NaN&quot;]'><span class="opt-key">D</span>NaN</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> Left to right: <code>"Sum: " + 5</code> is the string "Sum: 5". Then <code>+ 10</code> joins 10 to it, so we get Sum: 510.</p>
+</div>
+
+<div class="task predict" data-id="p1-2">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>Numbers first</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+console.log(5 + 10 + " marks");
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;510 marks&quot;]'><span class="opt-key">A</span>510 marks</button></li>
+    <li><button type="button" class="option" data-out='[&quot;15 marks&quot;]'><span class="opt-key">B</span>15 marks</button></li>
+    <li><button type="button" class="option" data-out='[&quot; marks15&quot;]'><span class="opt-key">C</span> marks15</button></li>
+    <li><button type="button" class="option" data-out='[&quot;SyntaxError&quot;]'><span class="opt-key">D</span>SyntaxError</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> Still left to right, but this time the first <code>+</code> has two numbers, so it ADDS them: 15. Only then the string comes, and 15 is joined to " marks". The same <code>+</code> sign does two different jobs. That is why it is so easy to get wrong.</p>
+</div>
+
+<div class="demo">
+  <h2 class="demo-title"><span class="badge badge-play">Play</span>Your sandbox</h2>
+  <p>Try your own ideas. For example: what does <code>"3" + 4 + 5</code> print? And <code>3 + 4 + "5"</code>?</p>
+  <div class="playground" data-id="pg1">
+<textarea class="starter" hidden>
+// Write any code and press Run (or Ctrl + Enter).
+const food = "Biryani";
+const plates = 2;
+console.log(plates + " plates of " + food);
+</textarea>
+  </div>
+</div>
+
+  <p>
+    <a class="nav-link" href="index.html">&larr; All pages</a> |
+    <a class="nav-link" href="02-template-literals.html">Next: Backticks and ${ } &rarr;</a>
+  </p>
+
+<script src="js/scrim.js"></script>
+</body>
+</html>
