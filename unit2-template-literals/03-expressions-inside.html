@@ -17,6 +17,41 @@
   </p>
 
 <div class="demo">
+  <h2 class="demo-title">New on this page</h2>
+  <p>A <strong>method</strong> is a function that belongs to a value. You
+    call it with a dot after the value. Three methods are used on this
+    page:</p>
+  <table class="summary">
+    <tr><th>Method</th><th>Example</th><th>Gives back</th></tr>
+    <tr><td><code>toUpperCase()</code></td>
+      <td><code>"ali".toUpperCase()</code></td>
+      <td><code>"ALI"</code>: the same text in capital letters</td></tr>
+    <tr><td><code>toFixed(2)</code></td>
+      <td><code>(12.5).toFixed(2)</code></td>
+      <td><code>"12.50"</code>: the number as text with exactly 2
+        decimals (good for money)</td></tr>
+    <tr><td><code>join(", ")</code></td>
+      <td><code>["a", "b", "c"].join(", ")</code></td>
+      <td><code>"a, b, c"</code>: all items of an array as one text, with
+        <code>", "</code> between them</td></tr>
+  </table>
+  <p>You will also meet the <strong>ternary operator</strong>
+    <code>condition ? A : B</code>. It is a short if/else that GIVES a
+    value. These two pieces of code do the same thing:</p>
+  <div class="expected">// with if / else
+let result;
+if (marks >= 50) {
+  result = "Pass";
+} else {
+  result = "Fail";
+}
+
+// with the ternary operator
+const result = marks >= 50 ? "Pass" : "Fail";</div>
+  <p>Read it as: "is marks 50 or more? If yes, Pass. If no, Fail."</p>
+</div>
+
+<div class="demo">
   <h2 class="demo-title"><span class="badge badge-watch">Watch</span>Expressions inside ${ }</h2>
   <div class="replay" data-id="r3"><script type="application/json">{
  "start": "",

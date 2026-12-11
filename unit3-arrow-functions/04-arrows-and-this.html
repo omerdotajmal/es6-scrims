@@ -17,6 +17,31 @@
   </p>
 
 <div class="demo">
+  <h2 class="demo-title">First: objects, methods and this</h2>
+  <p>An <strong>object</strong> keeps values together under names, called
+    <strong>properties</strong>. A property can also hold a function. Such
+    a function is called a <strong>method</strong>, and we call it with a
+    dot and brackets:</p>
+  <div class="expected">const student = {
+  name: "Ali",                  // a property
+  greet: function () {          // a method
+    console.log(`Hello from ${this.name}`);
+  }
+};
+
+student.greet();              // prints: Hello from Ali</div>
+  <p>Inside a method, the word <code>this</code> means <strong>the object
+    before the dot</strong>. In <code>student.greet()</code> the object
+    before the dot is <code>student</code>, so <code>this.name</code> is
+    <code>student.name</code>, which is "Ali". With
+    <code>this</code>, a method can use the other properties of its own
+    object.</p>
+  <p>Methods also change their object, for example
+    <code>this.items.push(x)</code> adds x to the object's own items
+    array.</p>
+</div>
+
+<div class="demo">
   <h2 class="demo-title"><span class="badge badge-watch">Watch</span>Where this comes from</h2>
   <div class="replay" data-id="r4"><script type="application/json">{
  "start": "",

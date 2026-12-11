@@ -107,7 +107,7 @@ Watch 2  A long arrow without return, and an object in brackets.
 Predict 2.1  Giving back an object?
 Predict 2.2  Short and long.
 Fix 2.3      Two broken arrows.
-Write 2.4    Write three arrows.
+Write 2.4    Write three arrows (% gives the remainder).
 
 Self-check:
   Q2. Why does  () => { city: "Multan" }  give undefined?
@@ -143,6 +143,7 @@ Goal:  In a method, this is the object. An arrow function has no
        are normal functions (short form  show() { }), and
        callbacks inside methods are arrows.
 
+Box      Read "First: objects, methods and this" first.
 Watch 4  An arrow as a method (undefined), and a timer callback
          inside a method (normal function loses this, arrow
          keeps it).

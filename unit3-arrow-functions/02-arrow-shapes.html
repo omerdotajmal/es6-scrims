@@ -98,7 +98,7 @@ console.log(info());
     <li><button type="button" class="option" data-out='[&quot;SyntaxError&quot;]'><span class="opt-key">C</span>SyntaxError</button></li>
     <li><button type="button" class="option" data-out='[&quot;Multan&quot;]'><span class="opt-key">D</span>Multan</button></li>
   </ul>
-  <p class="answer-why why hidden"><strong>Why?</strong> The braces are read as a function BODY. Inside it, <code>city:</code> is a label (a rare old feature) and "Multan" is just a value that is not returned. So the function gives back undefined. With <code>({ city: "Multan" })</code> it would give back the object.</p>
+  <p class="answer-why why hidden"><strong>Why?</strong> Right after the arrow, the braces are read as a function BODY, not as an object. The body has no <code>return</code>, so the function gives back undefined. With <code>({ city: "Multan" })</code> it would give back the object.</p>
 </div>
 
 <div class="task predict" data-id="p2-2">
@@ -151,7 +151,7 @@ console.log(makeUser("sana12"));
   <h2 class="task-title"><span class="badge badge-write">Write it yourself</span>Write three arrows</h2>
   <p>The console.log lines are ready. Write the three functions above them, so the output is exactly the lines below.</p>
   <ol class="tasks">
-    <li><code>isEven</code> takes n and gives back <code>n % 2 === 0</code>.</li>
+    <li><code>isEven</code> takes n and gives back <code>n % 2 === 0</code>. (<code>%</code> gives the remainder after dividing: <code>10 % 2</code> is 0, <code>7 % 2</code> is 1. So an even number has remainder 0.)</li>
     <li><code>tag</code> takes name and marks and gives back a template literal like <code>Ali: 88</code>.</li>
     <li><code>sayHi</code> takes nothing and gives back "Hi!".</li>
     <li>Use the short form for all three: no braces, no <code>return</code>.</li>

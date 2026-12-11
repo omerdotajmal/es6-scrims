@@ -117,6 +117,8 @@ Goal:  Any expression (code that gives a value) can go inside
        ${ }: a variable, maths, a method call, a property, or a
        ternary  condition ? A : B. An if or a for loop cannot.
 
+Box      Read "New on this page" first: toUpperCase(),
+         toFixed(2), join(", ") and the ternary operator.
 Watch 3  Variables, a ternary, toUpperCase(), toFixed(2), an array
          and join(", ").
 
