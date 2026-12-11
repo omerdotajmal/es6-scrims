@@ -1,0 +1,230 @@
+===========================================================================
+  ES6 UNIT 1: let, const AND BLOCK SCOPE - LEARNING FLOW
+===========================================================================
+
+This guide tells you IN WHICH ORDER to use the pages and WHAT TO DO on
+each one. Go from top to bottom. Each page builds on the one before it.
+
+
+---------------------------------------------------------------------------
+1. SET UP
+---------------------------------------------------------------------------
+
+  1. Unzip ES6_Unit1_Let_Const.zip. You will get a folder named
+     es6_unit1_let_const.
+
+  2. Open index.html in Chrome (double-click it, or use Live Server).
+
+  3. Put on your headphones. The replays have a spoken explanation.
+
+  4. That is all. Every page has its own editors and its own console.
+     You type and run the code inside the page.
+
+Your code is saved in this browser, so you can close a page and come
+back later. If you use another computer, your saved code is not there.
+
+
+---------------------------------------------------------------------------
+2. THE BUTTONS
+---------------------------------------------------------------------------
+
+  Play / Pause     start or stop a code replay.
+  Continue         go on after the replay stops to let you think.
+  Restart          watch the replay from the start.
+  1 2 3 ...        jump to one step of the replay.
+  Speed            make the replay faster or slower.
+  Voice on / off   turn the spoken explanation on or off. With the
+                   voice off, read the note above the editor.
+  Run              run the code in the editor (or press Ctrl + Enter).
+  Check my answer  run the code and test it. Green lines passed.
+                   Red lines tell you what is still wrong.
+  Reset            bring back the starting code.
+
+Errors show in red in the console, with their name and line number,
+for example:  Uncaught ReferenceError: x is not defined   (line 4)
+
+
+---------------------------------------------------------------------------
+3. YOUR ROUTINE FOR EVERY PAGE
+---------------------------------------------------------------------------
+
+  1. READ     Read the lead text at the top of the page.
+
+  2. WATCH    Press Play on the replay. When it stops by itself, say
+              your answer to the question BEFORE you press Continue.
+
+  3. TRY      When the replay ends, do the yellow "Try this" task in
+              the same editor. Press Run code.
+
+  4. PREDICT  For each Predict box, pick ONE answer. Do not guess at
+              random: read the code line by line first. Then read the
+              "Why?" line, even if you were right.
+
+  5. SOLVE    Do the Fix and Write boxes. Press Run to test your
+              ideas, and "Check my answer" when you are done.
+
+  6. CHECK    Go back to index.html. It shows how many tasks you did
+              on each page.
+
+
+---------------------------------------------------------------------------
+4. THE PAGES
+---------------------------------------------------------------------------
+
+
+PAGE 1: THE OLD WAY - var, AND ITS TWO PROBLEMS
+-----------------------------------------------
+
+Goal:  Problem 1: var ignores { } blocks. Only a function keeps a var
+       inside (function scope).
+       Problem 2: var lets you declare the same name again, with no
+       error.
+
+Watch 1A  A var inside an if block changes the var outside it.
+Watch 1B  A var inside a function cannot be used outside it.
+
+Predict 1.1  var inside an if block.
+Predict 1.2  The loop counter can still be used after the loop.
+
+Self-check:
+  Q1. What is a scope?
+  Q2. Which is a wall for var: an if block, a for loop, or a
+      function?
+
+
+PAGE 2: let - A VARIABLE THAT LIVES IN ITS BLOCK
+------------------------------------------------
+
+Goal:  A let lives only inside its nearest { } block (block scope).
+       An inner let with the same name hides the outer one
+       (shadowing). The same name twice in the same scope is a
+       SyntaxError.
+
+Watch 2  The page 1 code, with var changed to let.
+
+Predict 2.1  Two variables with the same name.
+Predict 2.2  Using a block variable outside the block.
+Fix 2.3      The class name gets lost.
+Write 2.4    Shadow a variable.
+
+Self-check:
+  Q3. Why does a SyntaxError print NOTHING, not even the first
+      console.log?
+
+
+PAGE 3: const - A VARIABLE YOU CANNOT GIVE A NEW VALUE
+------------------------------------------------------
+
+Goal:  const is block-scoped like let. It needs a value on the same
+       line, and it cannot get a new value later (TypeError). The
+       inside of a const array or object CAN change.
+
+Watch 3  const PI, const with no value, and a const array.
+
+Predict 3.1  Changing a const array.
+Predict 3.2  Changing a const number.
+Fix 3.3      The counter crashes.
+Write 3.4    Change an object inside a const.
+
+Self-check:
+  Q4. const marks = [1, 2]; Which line is allowed:
+      marks.push(3);   or   marks = [1, 2, 3]; ?
+
+
+PAGE 4: let IN LOOPS WITH TIMERS
+--------------------------------
+
+Goal:  setTimeout runs a function LATER, after the normal code. In a
+       for loop, var makes ONE shared variable. let makes a NEW
+       variable for every turn.
+
+Watch 4  The same loop with var (4, 4, 4) and with let (1, 2, 3).
+
+Predict 4.1  Timers in a var loop.
+Predict 4.2  Timers in a let loop.
+Fix 4.3      The countdown is broken.
+Write 4.4    Three timers.
+
+Self-check:
+  Q5. Why does setTimeout(..., 0) still run AFTER the next line?
+
+
+PAGE 5: HOISTING AND THE TDZ
+----------------------------
+
+Goal:  All declarations are read before the code runs (hoisting).
+       A var used too early is undefined. A let or const used too
+       early is a ReferenceError (temporal dead zone).
+
+Watch 5  The same code with var (undefined) and with let (error).
+
+Predict 5.1  var used too early.
+Predict 5.2  The tricky one: an inner let x hides the outer x for
+             the WHOLE block.
+Fix 5.3      Called too early.
+
+Self-check:
+  Q6. Why is a ReferenceError better than undefined here?
+
+
+PAGE 6: BIG CHALLENGE - UPDATE AN OLD CANTEEN BILL
+--------------------------------------------------
+
+Goal:  Use the three rules: const by default, let only when the
+       value changes, no var.
+
+  - Read the table first. It is a summary of the whole unit.
+  - Do the warm-up Predict box.
+  - Do TODO1 to TODO5 in the challenge editor. Run often. The output
+    must stay exactly the same as the old program.
+  - All 7 checks must be green.
+
+
+---------------------------------------------------------------------------
+5. COMMON PROBLEMS
+---------------------------------------------------------------------------
+
+  Problem:  Nothing happens when I press Run.
+  Fix:      Look at the console under the editor. A red line means an
+            error. Read its name and its line number.
+
+  Problem:  The page froze.
+  Fix:      You may have a loop that never ends, like
+            for (let i = 0; i < 5; i--). Close the tab, open the page
+            again, and fix the loop.
+
+  Problem:  The replay put my code away.
+  Fix:      Your edits are only kept when the replay has ENDED. If you
+            press Continue in the middle, the replay needs its own
+            code back.
+
+  Problem:  "Check my answer" says the output is wrong, but it looks
+            right.
+  Fix:      Compare spaces, capital letters and full stops with the
+            black "must show" box.
+
+  Problem:  I want to start a task again.
+  Fix:      Press Reset under the editor.
+
+
+---------------------------------------------------------------------------
+6. ANSWERS  (try first, then check!)
+---------------------------------------------------------------------------
+
+  Q1.  The part of the code where a variable can be used.
+
+  Q2.  Only a function. An if block and a for loop are not walls for
+       var.
+
+  Q3.  JavaScript reads the whole script BEFORE it runs any line. A
+       SyntaxError is found during this reading, so no line runs.
+
+  Q4.  marks.push(3); is allowed: it changes the inside of the array.
+       marks = [1, 2, 3]; is a TypeError: it gives marks a new value.
+
+  Q5.  A timer always waits until the normal code is finished, even
+       with 0 milliseconds.
+
+  Q6.  With undefined, the program goes on with a wrong value and
+       fails later, somewhere else. The ReferenceError stops at the
+       exact line, and its message tells you the problem.

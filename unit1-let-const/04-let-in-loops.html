@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. let in loops - ES6 Unit 1: let, const and Block Scope</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scrim.css">
+</head>
+<body data-unit="es6-u1">
+
+  <p><a class="nav-link" href="index.html">&larr; Back to all pages</a></p>
+
+  <h1 class="page-title">4. let in loops with timers</h1>
+  <p class="lead">
+    <code>setTimeout</code> runs a function LATER, after the loop is finished. With var, every later function sees the SAME variable. With let, every turn of the loop gets its OWN new variable. This is the most famous reason to use let.
+  </p>
+
+<p class="note">
+  <code>setTimeout(function () { ... }, 500);</code> means: run this function
+  after 500 milliseconds (half a second). The code below it does NOT wait.
+</p>
+
+<div class="demo">
+  <h2 class="demo-title"><span class="badge badge-watch">Watch</span>var and let in a loop</h2>
+  <div class="replay" data-id="r4"><script type="application/json">{
+ "start": "",
+ "steps": [
+  {
+   "caption": "First, what does setTimeout do? It runs a function later. So the LAST line runs first, because it does not wait.",
+   "type": "setTimeout(function () {\n  console.log(\"Later\");\n}, 500);\n\nconsole.log(\"Now\");\n",
+   "run": true,
+   "say": "Before we look at loops, let's understand set timeout. It runs a function later. Here we ask it to print later, after five hundred milliseconds, which is half a second. Then we print now. Watch the console: now comes first! JavaScript does not wait for the timer. It moves on, and the timer runs afterwards.",
+   "audio": "audio/r4-01.mp3"
+  },
+  {
+   "caption": "Now a loop with var. Each turn sets a timer that prints i later. Predict: what will the three timers print?",
+   "set": "",
+   "type": "for (var i = 1; i <= 3; i++) {\n  setTimeout(function () {\n    console.log(\"i is\", i);\n  }, 500);\n}\n",
+   "pause": true,
+   "say": "Now we clear the editor and write a for loop with var. The loop runs three times. Each time, it sets a timer that will print the value of i, half a second later. What will the three timers print? Think about when the timers run, and what i is at that moment. Then press Continue.",
+   "audio": "audio/r4-02.mp3"
+  },
+  {
+   "caption": "i is 4, three times! The loop finished first, and then i was 4. var made only ONE i for the whole loop, and all three timers look at it.",
+   "run": true,
+   "say": "i is four, three times! Here is why. The loop finishes very quickly, long before any timer runs. When the loop stops, i is four. Because var made only one i for the whole loop, all three timers look at the same i, and they all see four.",
+   "audio": "audio/r4-03.mp3"
+  },
+  {
+   "caption": "Now we change just ONE word: var to let.",
+   "replace": [
+    "var i",
+    "let i"
+   ],
+   "say": "Now we change just one word. Var becomes let.",
+   "audio": "audio/r4-04.mp3"
+  },
+  {
+   "caption": "i is 1, 2, 3. With let, every turn of the loop gets its own new i. Each timer remembers its own i.",
+   "run": true,
+   "say": "This time we get one, two, three. With let, every turn of the loop gets its own brand new i, and each timer remembers the i from its own turn. One small word makes a big difference.",
+   "audio": "audio/r4-05.mp3"
+  },
+  {
+   "caption": "You will meet this in real projects, for example in a loop that adds a click event to many buttons. With var, every button gets the last value.",
+   "say": "You will meet this problem in real projects. For example, a loop that adds a click event to five buttons. With var, every button would show the last value. With let, each button gets its own value. So in loops, always use let.",
+   "audio": "audio/r4-06.mp3"
+  }
+ ]
+}</script></div>
+  <p class="why">Why? The timers run after the loop. With var there is one shared i, and at that time it is 4. With let there are three different i variables, one for each turn.</p>
+  <p class="try"><strong>Try this:</strong> at the end, change 500 to 0. Is the output different? (No: even 0 ms means "after the current code is finished".)</p>
+</div>
+
+<div class="task predict" data-id="p4-1">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>Timers in a var loop</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+for (var n = 0; n &lt; 3; n++) {
+  setTimeout(function () {
+    console.log(n);
+  }, 0);
+}
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;0&quot;, &quot;1&quot;, &quot;2&quot;]'><span class="opt-key">A</span>0
+1
+2</button></li>
+    <li><button type="button" class="option" data-out='[&quot;3&quot;, &quot;3&quot;, &quot;3&quot;]'><span class="opt-key">B</span>3
+3
+3</button></li>
+    <li><button type="button" class="option" data-out='[&quot;2&quot;, &quot;2&quot;, &quot;2&quot;]'><span class="opt-key">C</span>2
+2
+2</button></li>
+    <li><button type="button" class="option" data-out='[&quot;0&quot;, &quot;0&quot;, &quot;0&quot;]'><span class="opt-key">D</span>0
+0
+0</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> The loop finishes before any timer runs. The loop stops when n is 3. There is only one n, so all three timers print 3.</p>
+</div>
+
+<div class="task predict" data-id="p4-2">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>Timers in a let loop</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+for (let k = 0; k &lt; 3; k++) {
+  setTimeout(function () {
+    console.log(k * 10);
+  }, 0);
+}
+
+console.log("done");
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;0&quot;, &quot;10&quot;, &quot;20&quot;, &quot;done&quot;]'><span class="opt-key">A</span>0
+10
+20
+done</button></li>
+    <li><button type="button" class="option" data-out='[&quot;done&quot;, &quot;0&quot;, &quot;10&quot;, &quot;20&quot;]'><span class="opt-key">B</span>done
+0
+10
+20</button></li>
+    <li><button type="button" class="option" data-out='[&quot;done&quot;, &quot;30&quot;, &quot;30&quot;, &quot;30&quot;]'><span class="opt-key">C</span>done
+30
+30
+30</button></li>
+    <li><button type="button" class="option" data-out='[&quot;0&quot;, &quot;10&quot;, &quot;20&quot;]'><span class="opt-key">D</span>0
+10
+20</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> "done" is printed first, because timers wait until all the normal code is finished. Then each timer prints its own k times 10, because let made a new k for each turn.</p>
+</div>
+
+<div class="task task-fix code-task" data-id="f4-3">
+  <h2 class="task-title"><span class="badge badge-fix">Fix the bug</span>The countdown is broken</h2>
+  <p>This countdown should print 3, 2, 1 and then Go!, one line every 0.3 seconds. But it prints 0 three times.</p>
+  <ol class="tasks">
+    <li>Run the code and look at the output.</li>
+    <li>Fix it by changing ONE word.</li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">3
+2
+1
+Go!</div>
+  <details class="hint"><summary>Need a hint?</summary><p>Which keyword makes a NEW variable for every turn of the loop?</p></details>
+<textarea class="starter" hidden>
+// A countdown: it should print 3, 2, 1, Go!
+for (var t = 3; t &gt; 0; t--) {
+  setTimeout(function () {
+    console.log(t);
+  }, (4 - t) * 300);
+}
+
+setTimeout(function () {
+  console.log("Go!");
+}, 1200);
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+<div class="task task-write code-task" data-id="w4-4">
+  <h2 class="task-title"><span class="badge badge-write">Write it yourself</span>Three timers</h2>
+  <p>Write a loop that makes three timers.</p>
+  <ol class="tasks">
+    <li>Write a <code>for</code> loop with <code>let i</code> that goes from 1 to 3.</li>
+    <li>In each turn, call <code>setTimeout</code>. The timer prints <code>"Timer " + i</code>.</li>
+    <li>Timer number i waits <code>i * 200</code> milliseconds.</li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">Timer 1
+Timer 2
+Timer 3</div>
+  <details class="hint"><summary>Need a hint?</summary><p>Copy the shape of the loop in the replay above, and change the message and the delay.</p></details>
+<textarea class="starter" hidden>
+// Write your code below.
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+  <p>
+    <a class="nav-link" href="03-const.html">&larr; Previous</a> |
+    <a class="nav-link" href="05-hoisting-tdz.html">Next: Hoisting and the TDZ &rarr;</a>
+  </p>
+
+<script src="js/scrim.js"></script>
+<script>
+  /* Automatic checks for the tasks on this page. */
+  Scrim.tests["f4-3"] = [
+    ["The output is: 3, 2, 1, Go!",
+      r => r.same(['3', '2', '1', 'Go!'])],
+    ["The loop uses let",
+      r => r.has(/for\s*\(\s*let\s+t\b/)],
+    ["No var is left",
+      r => !r.has(/\bvar\b/)],
+  ];
+  Scrim.tests["w4-4"] = [
+    ["The output is: Timer 1, Timer 2, Timer 3",
+      r => r.same(['Timer 1', 'Timer 2', 'Timer 3'])],
+    ["The loop is a for loop with let i",
+      r => r.has(/for\s*\(\s*let\s+i\b/)],
+    ["The code uses setTimeout",
+      r => r.has(/setTimeout\s*\(/)],
+    ["The delay is i * 200",
+      r => r.has(/i\s*\*\s*200|200\s*\*\s*i/)],
+  ];
+</script>
+</body>
+</html>

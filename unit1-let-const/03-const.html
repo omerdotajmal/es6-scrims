@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. const - ES6 Unit 1: let, const and Block Scope</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scrim.css">
+</head>
+<body data-unit="es6-u1">
+
+  <p><a class="nav-link" href="index.html">&larr; Back to all pages</a></p>
+
+  <h1 class="page-title">3. const: a variable you cannot give a new value</h1>
+  <p class="lead">
+    <code>const</code> also makes a block-scoped variable, just like let. The difference: you cannot give a const a NEW value later. So you must give it its value on the same line where you make it.
+  </p>
+
+<div class="demo">
+  <h2 class="demo-title"><span class="badge badge-watch">Watch</span>What const allows, and what it does not</h2>
+  <div class="replay" data-id="r3"><script type="application/json">{
+ "start": "",
+ "steps": [
+  {
+   "caption": "We make a constant for the value of pi, and print it.",
+   "type": "const PI = 3.14;\nconsole.log(PI);\n",
+   "run": true,
+   "say": "Now let's meet const. We make a constant called pi, with the value three point one four, and print it. Many programmers write fixed values like this in capital letters.",
+   "audio": "audio/r3-01.mp3"
+  },
+  {
+   "caption": "Now we try to give PI a new value. Predict: what will happen?",
+   "type": "PI = 3;\n",
+   "pause": true,
+   "say": "Next, we try to give pi a new value: three. Is that allowed for a const? Make your guess, then press Continue.",
+   "audio": "audio/r3-02.mp3"
+  },
+  {
+   "caption": "TypeError: Assignment to constant variable. But 3.14 printed first. A TypeError happens only when its line runs, so the lines before it still work.",
+   "run": true,
+   "say": "We get a Type Error: assignment to constant variable. But look: three point one four was printed first. A Type Error happens only when its own line runs, so every line before it still works.",
+   "audio": "audio/r3-03.mp3"
+  },
+  {
+   "caption": "We remove the bad line. Can we make a const with no value?",
+   "del": "PI = 3;\n",
+   "type": "const name;\n",
+   "run": true,
+   "say": "We remove the bad line. Now another test. Can we make a const without a value, and give it a value later?",
+   "audio": "audio/r3-04.mp3"
+  },
+  {
+   "caption": "SyntaxError: Missing initializer in const declaration. A const must get its value on the same line. This time nothing printed at all.",
+   "say": "No. Syntax Error: missing initializer in const declaration. A const must get its value on the same line where it is created. And because this is a Syntax Error, nothing printed at all.",
+   "audio": "audio/r3-05.mp3"
+  },
+  {
+   "caption": "Now a const that holds an ARRAY. We push a new mark into it. Predict: is this allowed?",
+   "del": "const name;\n",
+   "type": "\nconst marks = [70, 80];\nmarks.push(90);\nconsole.log(marks);\n",
+   "pause": true,
+   "say": "Now here is the interesting part. We put an array of marks inside a const, and then we push ninety into it. Is this changing the const? Think about it, then press Continue.",
+   "audio": "audio/r3-06.mp3"
+  },
+  {
+   "caption": "It works: [70, 80, 90]. const locks the VARIABLE (which array it points to), not the THINGS inside the array.",
+   "run": true,
+   "say": "It works! The array is now seventy, eighty, ninety. Const does not freeze the array. It only locks the variable: marks must always point to this same array. But what is inside the array can still change.",
+   "audio": "audio/r3-07.mp3"
+  },
+  {
+   "caption": "But giving marks a whole NEW array is not allowed: TypeError again.",
+   "type": "marks = [1, 2];\n",
+   "run": true,
+   "say": "But now we try to give marks a whole new array. This time we get a Type Error again, because we are trying to point marks at a different array.",
+   "audio": "audio/r3-08.mp3"
+  },
+  {
+   "caption": "Think of const as a name label glued to one box. You can change what is inside the box, but you cannot move the label to another box. Objects work the same way.",
+   "say": "Here is a picture to remember. Think of const as a name label, glued onto one box. You can take things out of the box, and put new things in. But you can never peel the label off and stick it on another box. Objects work in exactly the same way.",
+   "audio": "audio/r3-09.mp3"
+  }
+ ]
+}</script></div>
+  <p class="why">Why use const at all? When you read <code>const</code>, you know at once that this name will always point to the same value. That makes code easier to read and safer.</p>
+  <p class="try"><strong>Try this:</strong> at the end, add <code>const student = { name: "Ali" };</code> then <code>student.name = "Sara";</code> and print student. Does it work?</p>
+</div>
+
+<div class="task predict" data-id="p3-1">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>Changing a const array</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+const colors = ["red", "green"];
+colors.push("blue");
+
+console.log(colors.length);
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;2&quot;]'><span class="opt-key">A</span>2</button></li>
+    <li><button type="button" class="option" data-out='[&quot;3&quot;]'><span class="opt-key">B</span>3</button></li>
+    <li><button type="button" class="option" data-out='[&quot;TypeError&quot;]'><span class="opt-key">C</span>TypeError</button></li>
+    <li><button type="button" class="option" data-out='[&quot;undefined&quot;]'><span class="opt-key">D</span>undefined</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> push() changes what is INSIDE the array. The variable colors still points to the same array, so const allows it.</p>
+</div>
+
+<div class="task predict" data-id="p3-2">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>Changing a const number</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+const year = 2025;
+year = year + 1;
+
+console.log(year);
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;2026&quot;]'><span class="opt-key">A</span>2026</button></li>
+    <li><button type="button" class="option" data-out='[&quot;2025&quot;]'><span class="opt-key">B</span>2025</button></li>
+    <li><button type="button" class="option" data-out='[&quot;TypeError&quot;]'><span class="opt-key">C</span>TypeError</button></li>
+    <li><button type="button" class="option" data-out='[&quot;SyntaxError&quot;]'><span class="opt-key">D</span>SyntaxError</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> <code>year = ...</code> gives the const a new value. That is not allowed, so line 2 throws a TypeError and the last line never runs. It is not a SyntaxError: the code is written correctly, it only fails when line 2 runs.</p>
+</div>
+
+<div class="task task-fix code-task" data-id="f3-3">
+  <h2 class="task-title"><span class="badge badge-fix">Fix the bug</span>The counter crashes</h2>
+  <p>This counter should print <code>Count is 4</code>, but it crashes.</p>
+  <ol class="tasks">
+    <li>Run the code and read the error.</li>
+    <li>Fix it. Keep <code>const</code> for the value that never changes.</li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">Count is 4</div>
+  <details class="hint"><summary>Need a hint?</summary><p>One of the two values changes, and one never changes. Only the one that changes needs <code>let</code>.</p></details>
+<textarea class="starter" hidden>
+// Bug: this counter crashes with a TypeError.
+const step = 2;
+const count = 0;
+
+count = count + step;
+count = count + step;
+
+console.log("Count is", count);
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+<div class="task task-write code-task" data-id="w3-4">
+  <h2 class="task-title"><span class="badge badge-write">Write it yourself</span>Change an object inside a const</h2>
+  <p>Write code that makes the console show exactly the output below.</p>
+  <ol class="tasks">
+    <li>Make a <code>const</code> object named <code>student</code> with <code>name</code> "Ayesha" and <code>marks</code> 72.</li>
+    <li>Change the marks to 80. Do NOT make a new object: change the property.</li>
+    <li>Print <code>student.marks</code>.</li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">80</div>
+  <details class="hint"><summary>Need a hint?</summary><p>An object looks like <code>{ name: "Ayesha", marks: 72 }</code>. To change a property, write <code>student.marks = 80;</code></p></details>
+<textarea class="starter" hidden>
+// Write your code below.
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+  <p>
+    <a class="nav-link" href="02-let-block-scope.html">&larr; Previous</a> |
+    <a class="nav-link" href="04-let-in-loops.html">Next: let in loops &rarr;</a>
+  </p>
+
+<script src="js/scrim.js"></script>
+<script>
+  /* Automatic checks for the tasks on this page. */
+  Scrim.tests["f3-3"] = [
+    ["The output is: Count is 4",
+      r => r.same(['Count is 4'])],
+    ["count uses let (its value changes)",
+      r => r.declared('count') === 'let'],
+    ["step still uses const (its value never changes)",
+      r => r.declared('step') === 'const'],
+    ["No var is used",
+      r => !r.has(/\bvar\b/)],
+  ];
+  Scrim.tests["w3-4"] = [
+    ["The output is: 80",
+      r => r.same(['80'])],
+    ["student is made once, with const",
+      r => r.declaredAll('student').join() === 'const'],
+    ["The marks property is changed with student.marks = ...",
+      r => r.has(/student\s*\.\s*marks\s*=[^=]/)],
+    ["The object starts with marks: 72",
+      r => r.has(/marks\s*:\s*72\b/)],
+  ];
+</script>
+</body>
+</html>

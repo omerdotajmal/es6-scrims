@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05. Hoisting and the TDZ - ES6 Unit 1: let, const and Block Scope</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scrim.css">
+</head>
+<body data-unit="es6-u1">
+
+  <p><a class="nav-link" href="index.html">&larr; Back to all pages</a></p>
+
+  <h1 class="page-title">5. Using a variable too early: hoisting and the TDZ</h1>
+  <p class="lead">
+    Before JavaScript runs your code, it first reads all the declarations. This is called <strong>hoisting</strong>, as if the declarations were lifted to the top. A var is hoisted and set to <code>undefined</code>. let and const are hoisted too, but they stay LOCKED until their own line runs. That locked time is called the <strong>temporal dead zone</strong> (TDZ).
+  </p>
+
+<div class="demo">
+  <h2 class="demo-title"><span class="badge badge-watch">Watch</span>var gives undefined, let gives an error</h2>
+  <div class="replay" data-id="r5"><script type="application/json">{
+ "start": "",
+ "steps": [
+  {
+   "caption": "We print <code>score<\/code> BEFORE the line that makes it, with var. Predict: an error, or something else?",
+   "type": "console.log(score);\nvar score = 10;\nconsole.log(score);\n",
+   "pause": true,
+   "say": "Here we print score before the line that makes it, and we use var. Will we get an error, or something else? Make your prediction, then press Continue.",
+   "audio": "audio/r5-01.mp3"
+  },
+  {
+   "caption": "No error! It prints undefined, then 10. var score was hoisted and set to undefined. A bug like this can hide for a long time.",
+   "run": true,
+   "say": "No error! It prints undefined, and then ten. Before running, JavaScript reads all the declarations and lifts them to the top. This is called hoisting. A var is lifted and set to undefined. So the program carries on with a wrong value, and the bug can hide for a long time.",
+   "audio": "audio/r5-02.mp3"
+  },
+  {
+   "caption": "Now we change var to let, and run again.",
+   "replace": [
+    "var score",
+    "let score"
+   ],
+   "say": "Now we change var to let, and run the same code again.",
+   "audio": "audio/r5-03.mp3"
+  },
+  {
+   "caption": "ReferenceError: Cannot access 'score' before initialization. score is in its TDZ until its line runs. This is GOOD: the bug shows at once, with a clear message.",
+   "run": true,
+   "say": "This time we get a Reference Error: cannot access score before initialization. Let is also hoisted, but it stays locked until its own line runs. This locked time is called the temporal dead zone, or T D Z. And this is good news: the bug shows up at once, on the exact line, with a clear message.",
+   "audio": "audio/r5-04.mp3"
+  },
+  {
+   "caption": "const works the same way. The rule: always declare a variable BEFORE you use it, near the top of its block.",
+   "say": "Const works in the same way. So here is the simple rule: always declare your variables before you use them, near the top of their block. Then you will never fall into the temporal dead zone.",
+   "audio": "audio/r5-05.mp3"
+  }
+ ]
+}</script></div>
+  <p class="why">Why is the error better than undefined? With undefined, the program goes on with a wrong value and fails later, far away. The error stops at the exact line with the problem.</p>
+  <p class="try"><strong>Try this:</strong> at the end, change <code>let</code> to <code>const</code>. Is the error the same?</p>
+</div>
+
+<div class="task predict" data-id="p5-1">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>var used too early</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+console.log(city);
+var city = "Quetta";
+
+console.log(city);
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;undefined&quot;, &quot;Quetta&quot;]'><span class="opt-key">A</span>undefined
+Quetta</button></li>
+    <li><button type="button" class="option" data-out='[&quot;Quetta&quot;, &quot;Quetta&quot;]'><span class="opt-key">B</span>Quetta
+Quetta</button></li>
+    <li><button type="button" class="option" data-out='[&quot;ReferenceError&quot;]'><span class="opt-key">C</span>ReferenceError</button></li>
+    <li><button type="button" class="option" data-out='[&quot;null&quot;, &quot;Quetta&quot;]'><span class="opt-key">D</span>null
+Quetta</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> var city is hoisted to the top and set to undefined. The value "Quetta" is only given when line 2 runs.</p>
+</div>
+
+<div class="task predict" data-id="p5-2">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>The tricky one</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+let x = 1;
+
+{
+  console.log(x);
+  let x = 2;
+}
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;1&quot;]'><span class="opt-key">A</span>1</button></li>
+    <li><button type="button" class="option" data-out='[&quot;2&quot;]'><span class="opt-key">B</span>2</button></li>
+    <li><button type="button" class="option" data-out='[&quot;ReferenceError&quot;]'><span class="opt-key">C</span>ReferenceError</button></li>
+    <li><button type="button" class="option" data-out='[&quot;undefined&quot;]'><span class="opt-key">D</span>undefined</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> The inner <code>let x</code> belongs to the WHOLE block, from <code>{</code> to <code>}</code>. So inside the block, x means the inner x, and it is still in its TDZ on the console.log line. JavaScript does not go back to the outer x.</p>
+</div>
+
+<div class="task task-fix code-task" data-id="f5-3">
+  <h2 class="task-title"><span class="badge badge-fix">Fix the bug</span>Called too early</h2>
+  <p>This code crashes with a ReferenceError. The function is fine. The problem is the ORDER of the lines.</p>
+  <ol class="tasks">
+    <li>Run it and read the error message.</li>
+    <li>Fix it by moving ONE line. Do not use var.</li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">Total: 250</div>
+  <details class="hint"><summary>Need a hint?</summary><p>When <code>showTotal()</code> runs, is <code>total</code> still in its TDZ?</p></details>
+<textarea class="starter" hidden>
+// Bug: this crashes with a ReferenceError.
+function showTotal() {
+  console.log("Total:", total);
+}
+
+showTotal();
+const total = 250;
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+  <p>
+    <a class="nav-link" href="04-let-in-loops.html">&larr; Previous</a> |
+    <a class="nav-link" href="06-challenge-canteen-bill.html">Next: Challenge &rarr;</a>
+  </p>
+
+<script src="js/scrim.js"></script>
+<script>
+  /* Automatic checks for the tasks on this page. */
+  Scrim.tests["f5-3"] = [
+    ["The output is: Total: 250",
+      r => r.same(['Total: 250'])],
+    ["total still uses const",
+      r => r.declared('total') === 'const'],
+    ["showTotal() is still called",
+      r => r.has(/showTotal\s*\(\s*\)\s*;/)],
+    ["No var is used",
+      r => !r.has(/\bvar\b/)],
+  ];
+</script>
+</body>
+</html>

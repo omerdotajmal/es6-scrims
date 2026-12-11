@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. let and block scope - ES6 Unit 1: let, const and Block Scope</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scrim.css">
+</head>
+<body data-unit="es6-u1">
+
+  <p><a class="nav-link" href="index.html">&larr; Back to all pages</a></p>
+
+  <h1 class="page-title">2. let: a variable that lives in its block</h1>
+  <p class="lead">
+    ES6 added <code>let</code>. A variable made with let lives only inside the nearest <code>{ }</code> block: an if, a loop, a function, or just a pair of braces. Outside that block it does not exist. This is called <strong>block scope</strong>.
+  </p>
+
+<div class="demo">
+  <h2 class="demo-title"><span class="badge badge-watch">Watch</span>The same code, with let</h2>
+  <div class="replay" data-id="r2"><script type="application/json">{
+ "start": "",
+ "steps": [
+  {
+   "caption": "This is the code from page 1, with <code>var<\/code>. It prints Karachi twice.",
+   "set": "var city = \"Lahore\";\n\nif (true) {\n  var city = \"Karachi\";\n  console.log(city);\n}\n\nconsole.log(city);\n",
+   "run": true,
+   "say": "This is the same code from page one, written with var. When we run it, we see Karachi two times, because the var inside the block changed the outer city.",
+   "audio": "audio/r2-01.mp3"
+  },
+  {
+   "caption": "We change the first <code>var<\/code> to <code>let<\/code>.",
+   "replace": [
+    "var city = \"Lahore\"",
+    "let city = \"Lahore\""
+   ],
+   "say": "Now let's fix it with E S six. We change the first var to let. Watch carefully: we change only one word.",
+   "audio": "audio/r2-02.mp3"
+  },
+  {
+   "caption": "And the var inside the block too.",
+   "replace": [
+    "var city = \"Karachi\"",
+    "let city = \"Karachi\""
+   ],
+   "say": "And we change the var inside the block to let as well. Now we have two lets: one outside the block, and one inside it.",
+   "audio": "audio/r2-03.mp3"
+  },
+  {
+   "caption": "Run: Karachi, then <strong>Lahore<\/strong>. Now the block has its OWN city. The outer city is safe.",
+   "run": true,
+   "say": "Let's run it. First Karachi, from inside the block, and then Lahore! The city inside the block is now a separate variable. It lives only between the curly braces, so the outer city stays safe.",
+   "audio": "audio/r2-04.mp3"
+  },
+  {
+   "caption": "When an inner variable has the same name as an outer one, the inner one hides the outer one inside the block. This is called <strong>shadowing<\/strong>.",
+   "say": "When an inner variable has the same name as an outer one, the inner one hides the outer one, but only inside the block. This is called shadowing. As soon as the block ends, the outer variable is visible again.",
+   "audio": "audio/r2-05.mp3"
+  },
+  {
+   "caption": "Now we make a NEW variable, weather, inside the block.",
+   "after": "let city = \"Karachi\";\n",
+   "type": "  let weather = \"hot\";\n",
+   "say": "Now we make a new variable called weather, with let, inside the block.",
+   "audio": "audio/r2-06.mp3"
+  },
+  {
+   "caption": "We print weather AFTER the block. Predict: what happens?",
+   "type": "console.log(weather);\n",
+   "pause": true,
+   "say": "We try to print weather after the block. Is weather still alive here? Think about where its block ends. Then press Continue.",
+   "audio": "audio/r2-07.mp3"
+  },
+  {
+   "caption": "ReferenceError: weather is not defined. weather lived only inside the block. After the <code>}<\/code> it is gone.",
+   "run": true,
+   "say": "Reference Error: weather is not defined. With let, a variable lives only inside its block. After the closing curly brace, it is gone. This is called block scope, and it is exactly what we wanted.",
+   "audio": "audio/r2-08.mp3"
+  },
+  {
+   "caption": "We remove that line. Last test: can we declare <code>city<\/code> again with let, in the same scope?",
+   "del": "console.log(weather);\n",
+   "type": "let city = \"Multan\";\n",
+   "run": true,
+   "say": "We remove that line. Now, one last test. Can we write let city again, in the same scope, at the bottom of the file? Let's run it and see.",
+   "audio": "audio/r2-09.mp3"
+  },
+  {
+   "caption": "SyntaxError: Identifier 'city' has already been declared. And look: NOTHING else printed. A SyntaxError stops the whole script before line 1 even runs.",
+   "say": "We get a Syntax Error: identifier city has already been declared. And look carefully: nothing else printed, not even the first line. JavaScript reads the whole script before it runs anything. When it finds a Syntax Error, it refuses to run any of it. So let protects us from both problems of var.",
+   "audio": "audio/r2-10.mp3"
+  }
+ ]
+}</script></div>
+  <p class="why">Why? <code>let</code> fixes both problems of var: it stays inside its block, and it does not allow the same name twice in the same scope.</p>
+  <p class="try"><strong>Try this:</strong> pause at the end, delete the last line and run again. Then move <code>console.log(city);</code> to the line just before the <code>if</code>. What does it print?</p>
+</div>
+
+<div class="task predict" data-id="p2-1">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>Two variables with the same name</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+let level = 1;
+
+{
+  let level = 2;
+  console.log(level);
+}
+
+console.log(level);
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;2&quot;, &quot;1&quot;]'><span class="opt-key">A</span>2
+1</button></li>
+    <li><button type="button" class="option" data-out='[&quot;2&quot;, &quot;2&quot;]'><span class="opt-key">B</span>2
+2</button></li>
+    <li><button type="button" class="option" data-out='[&quot;1&quot;, &quot;1&quot;]'><span class="opt-key">C</span>1
+1</button></li>
+    <li><button type="button" class="option" data-out='[&quot;SyntaxError&quot;]'><span class="opt-key">D</span>SyntaxError</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> A pair of braces <code>{ }</code> is a block, even without an if. The inner level is a different variable that lives only in the block, so the outer level stays 1. There is no SyntaxError, because the two lets are in DIFFERENT scopes.</p>
+</div>
+
+<div class="task predict" data-id="p2-2">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>Using a block variable outside</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+if (true) {
+  let message = "Hi";
+}
+
+console.log(message);
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;Hi&quot;]'><span class="opt-key">A</span>Hi</button></li>
+    <li><button type="button" class="option" data-out='[&quot;undefined&quot;]'><span class="opt-key">B</span>undefined</button></li>
+    <li><button type="button" class="option" data-out='[&quot;ReferenceError&quot;]'><span class="opt-key">C</span>ReferenceError</button></li>
+    <li><button type="button" class="option" data-out='[&quot;null&quot;]'><span class="opt-key">D</span>null</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> <code>message</code> was made with let inside the if block, so it does not exist after the <code>}</code>. With var, this code would print Hi.</p>
+</div>
+
+<div class="task task-fix code-task" data-id="f2-3">
+  <h2 class="task-title"><span class="badge badge-fix">Fix the bug</span>The class name gets lost</h2>
+  <p>The last line should print <code>Class: BSCS</code>, but it prints something else.</p>
+  <ol class="tasks">
+    <li>Run the code and look at the last line.</li>
+    <li>Change every <code>var</code> to <code>let</code>.</li>
+    <li>Run again, then press <strong>Check my answer</strong>.</li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">Ali's group
+Sara's group
+Class: BSCS</div>
+  <details class="hint"><summary>Need a hint?</summary><p>There are four var. The one inside the loop is the real bug. With let, the group inside the loop is a new variable that lives only in the loop.</p></details>
+<textarea class="starter" hidden>
+// Bug: the last line should print "Class: BSCS".
+var group = "BSCS";
+var students = ["Ali", "Sara"];
+
+for (var s = 0; s &lt; students.length; s++) {
+  var group = students[s] + "'s group";
+  console.log(group);
+}
+
+console.log("Class: " + group);
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+<div class="task task-write code-task" data-id="w2-4">
+  <h2 class="task-title"><span class="badge badge-write">Write it yourself</span>Shadow a variable</h2>
+  <p>Write code that makes the console show exactly the output below.</p>
+  <ol class="tasks">
+    <li>Make a variable <code>count</code> with <code>let</code> and the value 0.</li>
+    <li>Open an if block: <code>if (count === 0) { }</code>.</li>
+    <li>Inside the block, make ANOTHER variable named <code>count</code> with let and the value 10. Print it.</li>
+    <li>After the block, print <code>count</code> again.</li>
+  </ol>
+  <p>The console must show exactly this:</p>
+  <div class="expected">10
+0</div>
+  <details class="hint"><summary>Need a hint?</summary><p>You need <code>let count</code> two times: once outside the block and once inside it.</p></details>
+<textarea class="starter" hidden>
+// Write your code below.
+</textarea>
+  <div class="editor-here"></div>
+</div>
+
+  <p>
+    <a class="nav-link" href="01-var-problems.html">&larr; Previous</a> |
+    <a class="nav-link" href="03-const.html">Next: const &rarr;</a>
+  </p>
+
+<script src="js/scrim.js"></script>
+<script>
+  /* Automatic checks for the tasks on this page. */
+  Scrim.tests["f2-3"] = [
+    ["The output is: Ali's group, Sara's group, Class: BSCS",
+      r => r.same(["Ali's group", "Sara's group", "Class: BSCS"])],
+    ["No var is left in the code",
+      r => !r.has(/\bvar\b/)],
+    ["group is made two times, both with let",
+      r => r.declaredAll('group').join() === 'let,let'],
+  ];
+  Scrim.tests["w2-4"] = [
+    ["The output is: 10, then 0",
+      r => r.same(['10', '0'])],
+    ["count is made two times, both with let",
+      r => r.declaredAll('count').join() === 'let,let'],
+    ["The code uses an if block",
+      r => r.has(/\bif\s*\(/)],
+    ["No var is used",
+      r => !r.has(/\bvar\b/)],
+  ];
+</script>
+</body>
+</html>

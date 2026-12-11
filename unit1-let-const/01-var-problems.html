@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01. The problems with var - ES6 Unit 1: let, const and Block Scope</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/scrim.css">
+</head>
+<body data-unit="es6-u1">
+
+  <p><a class="nav-link" href="index.html">&larr; Back to all pages</a></p>
+
+  <h1 class="page-title">1. The old way: var, and its two problems</h1>
+  <p class="lead">
+    Before ES6, JavaScript had only one way to make a variable: <code>var</code>. You will still see var in old code and in many tutorials. It has two problems. Watch the replay to see them.
+  </p>
+
+<div class="demo">
+  <h2 class="demo-title"><span class="badge badge-watch">Watch</span>var ignores { } blocks</h2>
+  <div class="replay" data-id="r1a"><script type="application/json">{
+ "start": "",
+ "steps": [
+  {
+   "caption": "We make a variable with <code>var<\/code>. It holds a city name. Then we print it.",
+   "type": "var city = \"Lahore\";\nconsole.log(city);\n",
+   "run": true,
+   "say": "Let's start with the old way. Before twenty fifteen, JavaScript had only one keyword to make a variable: var. Here we make a variable called city, store Lahore in it, and print it. As expected, the console shows Lahore.",
+   "audio": "audio/r1a-01.mp3"
+  },
+  {
+   "caption": "Now we open an <code>if<\/code> block with <code>{ }<\/code>. Inside the block we make a variable with the SAME name.",
+   "type": "\nif (true) {\n  var city = \"Karachi\";\n  console.log(city);\n}\n",
+   "say": "Now we open an if block. The curly braces mark the start and the end of the block. Inside it, we write var city again, this time with Karachi, and print it. In many languages, like C plus plus or Java, this would be a brand new variable that lives only inside the block.",
+   "audio": "audio/r1a-02.mp3"
+  },
+  {
+   "caption": "We print <code>city<\/code> once more, AFTER the block. What will this last line print: Lahore or Karachi?",
+   "type": "\nconsole.log(city);\n",
+   "pause": true,
+   "say": "Now we print city one more time, after the block has closed. Stop and think. Will this line print Lahore, or Karachi? Say your answer out loud, then press Continue.",
+   "audio": "audio/r1a-03.mp3"
+  },
+  {
+   "caption": "We run it. The last line prints <strong>Karachi<\/strong>! The var inside the block did not make a new variable. It changed the old one.",
+   "run": true,
+   "say": "Let's run it. The last line prints Karachi, not Lahore! The var inside the block did not make a new variable. It reached out and changed the city we made at the top.",
+   "audio": "audio/r1a-04.mp3"
+  },
+  {
+   "caption": "<strong>Problem 1:<\/strong> var does not care about <code>{ }<\/code> blocks (if, for, while). Only a function can keep a var inside. We say var has <strong>function scope<\/strong>.",
+   "say": "This is the first problem with var. It does not respect curly brace blocks, like if, for, or while. Only a function can keep a var inside. We call this function scope. So a block is not a safe place for a var.",
+   "audio": "audio/r1a-05.mp3"
+  },
+  {
+   "caption": "<strong>Problem 2:<\/strong> with var we can declare the same name again, and JavaScript says nothing.",
+   "type": "\nvar city = \"Multan\";\nconsole.log(city);\n",
+   "run": true,
+   "say": "Here is the second problem. We write var city a third time, with Multan. A careful language would stop us and say: this name already exists. But var says nothing. The code runs, and city quietly becomes Multan.",
+   "audio": "audio/r1a-06.mp3"
+  },
+  {
+   "caption": "No error and no warning. In a long file you may reuse a name by mistake and break code far away. On the next page, <code>let<\/code> fixes both problems.",
+   "say": "No error, and no warning. Imagine a file with five hundred lines, written by three students. Someone reuses a name by mistake, and a bug appears far away. This is exactly why E S six gave us let. You will see it on the next page.",
+   "audio": "audio/r1a-07.mp3"
+  }
+ ]
+}</script></div>
+  <p class="why">Why? <code>var</code> makes ONE variable for the whole function (or the whole file). Writing <code>var</code> again inside a block does not make a second variable.</p>
+  <p class="try"><strong>Try this:</strong> press Pause after the replay ends, change <code>if (true)</code> to <code>if (false)</code> and press Run code. What does the last line print now? Why?</p>
+</div>
+
+<div class="demo">
+  <h2 class="demo-title"><span class="badge badge-watch">Watch</span>A function IS a wall for var</h2>
+  <div class="replay" data-id="r1b"><script type="application/json">{
+ "start": "",
+ "steps": [
+  {
+   "caption": "Here <code>secret<\/code> is made with var INSIDE a function. We call the function.",
+   "type": "function showSecret() {\n  var secret = 42;\n  console.log(\"Inside:\", secret);\n}\n\nshowSecret();\n",
+   "run": true,
+   "say": "Now let's see what a function does. Inside the function show secret, we make a var called secret, with the value forty two. Then we call the function, and it prints: inside, forty two.",
+   "audio": "audio/r1b-01.mp3"
+  },
+  {
+   "caption": "Now we try to use <code>secret<\/code> OUTSIDE the function. Predict: what happens?",
+   "type": "console.log(\"Outside:\", secret);\n",
+   "pause": true,
+   "say": "Next, we try to print secret from outside the function. Think about it. Is the function a wall for var, or not? Decide, then press Continue.",
+   "audio": "audio/r1b-02.mp3"
+  },
+  {
+   "caption": "ReferenceError: secret is not defined. A function keeps its var inside. But an if block or a for loop does NOT.",
+   "run": true,
+   "say": "We get a Reference Error: secret is not defined. So a function is a wall for var. The variable lives inside the function and nowhere else. But remember, an if block or a for loop is not a wall for var. Only a function is.",
+   "audio": "audio/r1b-03.mp3"
+  }
+ ]
+}</script></div>
+  <p class="why">Why? A <strong>scope</strong> is the part of the code where a variable can be used. For var, only a function makes a new scope.</p>
+</div>
+
+<div class="task predict" data-id="p1-1">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>var inside an if block</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+var total = 100;
+
+if (total &gt; 50) {
+  var total = 0;
+}
+
+console.log(total);
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;100&quot;]'><span class="opt-key">A</span>100</button></li>
+    <li><button type="button" class="option" data-out='[&quot;0&quot;]'><span class="opt-key">B</span>0</button></li>
+    <li><button type="button" class="option" data-out='[&quot;SyntaxError&quot;]'><span class="opt-key">C</span>SyntaxError</button></li>
+    <li><button type="button" class="option" data-out='[&quot;undefined&quot;]'><span class="opt-key">D</span>undefined</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> <code>100 &gt; 50</code> is true, so the block runs. The var inside the block is the SAME variable as the one outside, so total becomes 0. There is no error: var allows a second declaration.</p>
+</div>
+
+<div class="task predict" data-id="p1-2">
+  <h2 class="task-title"><span class="badge badge-predict">Predict</span>The loop counter leaks out</h2>
+  <p>Read the code. What will the console show? Pick one answer. Then the code runs and you see if you were right.</p>
+<textarea class="starter" hidden>
+for (var i = 0; i &lt; 3; i++) {
+  // do nothing
+}
+
+console.log(i);
+</textarea>
+  <ul class="options">
+    <li><button type="button" class="option" data-out='[&quot;2&quot;]'><span class="opt-key">A</span>2</button></li>
+    <li><button type="button" class="option" data-out='[&quot;3&quot;]'><span class="opt-key">B</span>3</button></li>
+    <li><button type="button" class="option" data-out='[&quot;ReferenceError&quot;]'><span class="opt-key">C</span>ReferenceError</button></li>
+    <li><button type="button" class="option" data-out='[&quot;undefined&quot;]'><span class="opt-key">D</span>undefined</button></li>
+  </ul>
+  <p class="answer-why why hidden"><strong>Why?</strong> The var <code>i</code> is not kept inside the loop, so we can still use it after the loop. The loop stops when <code>i &lt; 3</code> is false, which is when i is 3.</p>
+</div>
+
+<div class="demo">
+  <h2 class="demo-title"><span class="badge badge-play">Play</span>Your sandbox</h2>
+  <p>Try your own ideas here. For example: make a var inside a <code>while</code> loop and print it after the loop.</p>
+  <div class="playground" data-id="pg1">
+<textarea class="starter" hidden>
+// Write any code and press Run (or Ctrl + Enter).
+var food = "Biryani";
+console.log(food);
+</textarea>
+  </div>
+</div>
+
+  <p>
+    <a class="nav-link" href="index.html">&larr; All pages</a> |
+    <a class="nav-link" href="02-let-block-scope.html">Next: let and block scope &rarr;</a>
+  </p>
+
+<script src="js/scrim.js"></script>
+</body>
+</html>
